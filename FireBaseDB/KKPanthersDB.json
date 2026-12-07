@@ -13733,6 +13733,2793 @@
           }
         }
       }
+    },
+    "2026-12-01_lions_vs_dragons": {
+      "events": {
+        "-P7nQggSxSrQfulHJbPB": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796159228729,
+          "type": "miss_3"
+        },
+        "-P7nQiXAgmdIvyox5IV0": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159236263,
+          "type": "steals"
+        },
+        "-P7nQmBTSZi4OzM-nNAW": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159251258,
+          "type": "miss_2"
+        },
+        "-P7nQqJfZL5EPtu7fKxE": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796159268167,
+          "type": "miss_3"
+        },
+        "-P7nQu3oqL72JntHPFfa": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796159283536,
+          "type": "miss_3"
+        },
+        "-P7nQyL5Y9Pvo6h8U4Zb": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796159301026,
+          "type": "steals"
+        },
+        "-P7nR0c5_BZffx4kSz4D": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159314466,
+          "type": "miss_2"
+        },
+        "-P7nR1Ga6C3uxo9BTpDi": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796159317122,
+          "type": "miss_2"
+        },
+        "-P7nR6fvYEMA8wPWOCb1": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159339287,
+          "type": "points_2"
+        },
+        "-P7nRAiOt5sp0BppAYpt": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796159355829,
+          "type": "miss_2"
+        },
+        "-P7nRCBvKezaHRDfVRUU": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796159361879,
+          "type": "points_2"
+        },
+        "-P7nRG3t0_kpqYrZ8dZS": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796159377749,
+          "type": "miss_2"
+        },
+        "-P7nRJ5PaQe1JiOFS93I": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796159390134,
+          "type": "points_2"
+        },
+        "-P7nRN4I-k3X4TjVwQyS": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796159406447,
+          "type": "miss_3"
+        },
+        "-P7nRSR2H4Vy3KLOzx4H": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796159428383,
+          "type": "points_2"
+        },
+        "-P7nRVooqN6csWy_nFOI": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796159442256,
+          "type": "miss_3"
+        },
+        "-P7nRbBmw08ZvTn27TNP": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159468366,
+          "type": "points_2"
+        },
+        "-P7nRbzyKsNrGcNQ97P_": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796159471642,
+          "type": "assists"
+        },
+        "-P7nRg3pRUsqiew5Lxg0": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796159488337,
+          "type": "miss_2"
+        },
+        "-P7nRhk-8wzzVp24GUTl": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159495196,
+          "type": "steals"
+        },
+        "-P7nRlCrK6DA5MairvO8": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159509395,
+          "type": "points_3"
+        },
+        "-P7nRmBV3f6If0o_6bnV": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159513404,
+          "type": "assists"
+        },
+        "-P7nRpzdyx1E0hxSv8Fh": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796159528965,
+          "type": "miss_3"
+        },
+        "-P7nRtwmkyufH8qIb6Lk": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796159545166,
+          "type": "miss_3"
+        },
+        "-P7nRxJnmxOEXyF-Kw4p": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159558991,
+          "type": "miss_2"
+        },
+        "-P7nRxv_um9tQHEUEYNU": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159561473,
+          "type": "miss_2"
+        },
+        "-P7nRypXk_dASiA75wfo": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796159565182,
+          "type": "miss_3"
+        },
+        "-P7nS0YAEpn8CfLhDHEx": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159576295,
+          "type": "miss_3"
+        },
+        "-P7nS1RePvfaURy-g3md": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796159579974,
+          "type": "miss_3"
+        },
+        "-P7nS3EzJXm0kVeIiSXw": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796159587355,
+          "type": "points_2"
+        },
+        "-P7nS9YB1MeHxKJZz8hR": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159613160,
+          "type": "steals"
+        },
+        "-P7nSAlb5QGmP5B4O5G_": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796159618179,
+          "type": "points_2"
+        },
+        "-P7nSEDJR1LKJHDUkG3g": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159632304,
+          "type": "points_2"
+        },
+        "-P7nSHSCUOUZo1y1oKzM": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796159645545,
+          "type": "steals"
+        },
+        "-P7nSJ-aNz1qAWQXSYT6": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796159651906,
+          "type": "points_2"
+        },
+        "-P7nSJgbwmjP2ZZRw-q8": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159654723,
+          "type": "assists"
+        },
+        "-P7nSNbyRlIQ71BrgRLx": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796159670810,
+          "type": "miss_2"
+        },
+        "-P7nSOme5ld9eC-zBA63": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796159675590,
+          "type": "points_2"
+        },
+        "-P7nSPOt4WsehflGRhzx": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796159678101,
+          "type": "assists"
+        },
+        "-P7nSTO3I083IH9HdcSi": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159694432,
+          "type": "miss_3"
+        },
+        "-P7nSW3J1mlJ6ykKQS2N": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159705392,
+          "type": "miss_3"
+        },
+        "-P7nSZGJZ-DuEpVdq7we": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796159718512,
+          "type": "miss_2"
+        },
+        "-P7nSeXodJ2hUNEuEgsq": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796159744208,
+          "type": "points_3"
+        },
+        "-P7nSf3lLHr7jh3HVNWi": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796159746381,
+          "type": "assists"
+        },
+        "-P7nSjWH4QfM51UQ_BEL": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796159764590,
+          "type": "points_2"
+        },
+        "-P7nSk3nP16i1vr-JMqp": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159766863,
+          "type": "assists"
+        },
+        "-P7nSvlUN5Zwd0jBQngl": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159814779,
+          "type": "miss_2"
+        },
+        "-P7nSxdYWROmWnXPAjQc": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159822463,
+          "type": "assists"
+        },
+        "-P7nSy88j69Q765Xk0LA": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796159824485,
+          "type": "points_2"
+        },
+        "-P7nT086fs2QYdMMlYfZ": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796159836771,
+          "type": "points_2"
+        },
+        "-P7nT0whJt7PuAos25_R": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796159840073,
+          "type": "assists"
+        },
+        "-P7nT42A2Op0tgrNHmxZ": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159852775,
+          "type": "miss_3"
+        },
+        "-P7nT7wNJJ3o2UAQuiru": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796159868724,
+          "type": "miss_2"
+        },
+        "-P7nTAYAqKviO76mLlCc": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159879399,
+          "type": "miss_3"
+        },
+        "-P7nTF5LLu_IsuY9yd9z": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159898034,
+          "type": "miss_3"
+        },
+        "-P7nTHqMHnLG_biYX42c": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159909299,
+          "type": "miss_2"
+        },
+        "-P7nTLCYPNHysBt2e0Sf": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796159923071,
+          "type": "points_3"
+        },
+        "-P7nTMgkSMgt5TPBh4hn": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796159929164,
+          "type": "assists"
+        },
+        "-P7nTOZA85HoN3SBbXMi": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159936806,
+          "type": "steals"
+        },
+        "-P7nTRY8nU6e1asBad5C": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796159949029,
+          "type": "points_3"
+        },
+        "-P7nTRxsqMTZ0WE9ui5_": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796159950740,
+          "type": "assists"
+        },
+        "-P7nTXTLy19efV0wWwHX": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796159973298,
+          "type": "points_3"
+        },
+        "-P7nTY58GXSC4nKYDrEH": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796159975845,
+          "type": "assists"
+        },
+        "-P7nTbRltZoqDzexaoJe": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796159993677,
+          "type": "miss_3"
+        },
+        "-P7nThEwFz4watrJ6oQf": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160017431,
+          "type": "miss_3"
+        },
+        "-P7nTiFzmSnkFPa47GnO": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796160021595,
+          "type": "miss_2"
+        },
+        "-P7nTlJjKVVWH8PzGmhy": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160034123,
+          "type": "points_2"
+        },
+        "-P7nTqEZQOO-9mlqHgDF": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160054272,
+          "type": "miss_2"
+        },
+        "-P7nTrWZ6pvtaE_6vuaA": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796160059520,
+          "type": "points_2"
+        },
+        "-P7nTvGClmusICw4fOSB": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796160074857,
+          "type": "points_2"
+        },
+        "-P7nTwXt5m6f3-lm6Sfz": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160080085,
+          "type": "assists"
+        },
+        "-P7nU-WHGzx7hwkOVUlV": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160096366,
+          "type": "miss_3"
+        },
+        "-P7nU5ujXCuW-2L-onKH": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160122571,
+          "type": "miss_3"
+        },
+        "-P7nU9OZP8wRPDiCag2V": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160136832,
+          "type": "points_2"
+        },
+        "-P7nU9jhuV3-VrlLJXaL": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160138249,
+          "type": "miss_2"
+        },
+        "-P7nUG8XpWoi53Qxc66F": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796160164477,
+          "type": "points_3"
+        },
+        "-P7nUGgrU11GhUc_MRjX": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160166739,
+          "type": "assists"
+        },
+        "-P7nUKqKwxpeUj2PYRA8": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796160183729,
+          "type": "miss_3"
+        },
+        "-P7nUNQ7HHlhzsO7mCNf": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160194276,
+          "type": "miss_3"
+        },
+        "-P7nUStXfvNmEA8NVkQ0": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160216702,
+          "type": "steals"
+        },
+        "-P7nUTRaDRLDs-zFfmpJ": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160218946,
+          "type": "steals"
+        },
+        "-P7nUV0OMahAWrUr46Od": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160225397,
+          "type": "points_3"
+        },
+        "-P7nUVSyIUSB-8etmcsz": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160227226,
+          "type": "assists"
+        },
+        "-P7nUa9IL0-35ndRhpXr": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160250543,
+          "type": "miss_3"
+        },
+        "-P7nUgv71fzwWhQCu8Eh": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160278244,
+          "type": "points_2"
+        },
+        "-P7nUhZi5zqThi3DVdvT": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160280906,
+          "type": "assists"
+        },
+        "-P7nUkUuKo4FPMmogPqd": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796160292886,
+          "type": "miss_3"
+        },
+        "-P7nUm8BmgKbuFXjWPbI": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160299624,
+          "type": "miss_3"
+        },
+        "-P7nUoOX8SWuXW3WYmGE": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160308862,
+          "type": "miss_3"
+        },
+        "-P7nUpOWSz4Nsu5Po6g1": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160312957,
+          "type": "steals"
+        },
+        "-P7nUqAe1a8G-exXvlsi": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160316166,
+          "type": "miss_2"
+        },
+        "-P7nUt5HGnLaW2V115vP": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796160328110,
+          "type": "miss_3"
+        },
+        "-P7nV-kND_gZSIjO836B": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160359476,
+          "type": "miss_2"
+        },
+        "-P7nV3YdaJ21Cj_hJSZe": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160375045,
+          "type": "points_2"
+        },
+        "-P7nV48Vr4HaYTTSGSJM": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796160377468,
+          "type": "assists"
+        },
+        "-P7nV9E1EYHQgWMNWYNw": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796160398302,
+          "type": "points_2"
+        },
+        "-P7nV9n79tCU8pUrPaNS": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160400612,
+          "type": "assists"
+        },
+        "-P7nVDohJlvOKGf7qPSx": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160417097,
+          "type": "miss_3"
+        },
+        "-P7nVFv2vGr-r-bUNlhk": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160425695,
+          "type": "miss_2"
+        },
+        "-P7nVIPY4FF8US0ZySMd": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160435903,
+          "type": "miss_2"
+        },
+        "-P7nVIkE9Sq9twbkNfAU": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796160437291,
+          "type": "miss_2"
+        },
+        "-P7nVKo3mX76jilgtk7u": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160445728,
+          "type": "points_3"
+        },
+        "-P7nVQMUlfCdlxRfzjAj": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796160468475,
+          "type": "miss_3"
+        },
+        "-P7nV_zsG0PecSyik2v0": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160512020,
+          "type": "miss_2"
+        },
+        "-P7nVe5IRNnOy4moWGyd": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160528815,
+          "type": "miss_3"
+        },
+        "-P7nVir6A07h42eURMVn": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796160548323,
+          "type": "points_2"
+        },
+        "-P7nVnBJ177Z8rqQ_1Bm": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160566064,
+          "type": "assists"
+        },
+        "-P7nVnzti-0i-QsrdgYu": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160569364,
+          "type": "points_3"
+        },
+        "-P7nVobKNOGvNp0BD1WK": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160571889,
+          "type": "assists"
+        },
+        "-P7nVw8ZUl3BmOwdTwZB": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160602752,
+          "type": "miss_3"
+        },
+        "-P7nW-_MefILrb8oQmUT": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160620915,
+          "type": "points_2"
+        },
+        "-P7nW01E1elfOXt4cPTY": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160622763,
+          "type": "assists"
+        },
+        "-P7nW3sVcgMTHiwG5VWt": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796160638524,
+          "type": "points_2"
+        },
+        "-P7nWbvPgGywSmeCYT-V": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796160782070,
+          "type": "miss_2"
+        },
+        "-P7nWcjvbeLjGOQAL6bG": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160785431,
+          "type": "miss_2"
+        },
+        "-P7nWgDKLWfe5np1JAPx": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160799665,
+          "type": "miss_3"
+        },
+        "-P7nWhiCgbRji3OH3d_U": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796160805801,
+          "type": "miss_3"
+        },
+        "-P7nWmwOUJEl8Zk0NUPE": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796160827189,
+          "type": "miss_3"
+        },
+        "-P7nWra7UtOgvPnWh_1D": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796160846244,
+          "type": "miss_3"
+        },
+        "-P7nWtZ3ObwMwUAI4VUL": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160854304,
+          "type": "points_2"
+        },
+        "-P7nWyRnyiFoTLFmorG9": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796160874319,
+          "type": "miss_3"
+        },
+        "-P7nX-I2IEcod8NxbqX6": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796160881887,
+          "type": "points_2"
+        },
+        "-P7nX1o1xR07tjwMn7n5": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796160892190,
+          "type": "miss_2"
+        },
+        "-P7nX5XzoW9YIxANDoGG": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796160907483,
+          "type": "miss_2"
+        },
+        "-P7nX8MmU-5ojsoPBQUZ": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160919053,
+          "type": "miss_3"
+        },
+        "-P7nXAPhQotAInkUQL_l": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796160927433,
+          "type": "points_2"
+        },
+        "-P7nXFFEyzuILIx8v1wS": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796160947243,
+          "type": "miss_2"
+        },
+        "-P7nXLgcGiuUde6DGMIW": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160973636,
+          "type": "miss_2"
+        },
+        "-P7nXN1y3l6szsLZzg2c": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796160979162,
+          "type": "miss_3"
+        },
+        "-P7nXQ6V1gg3RosQUt1z": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796160991740,
+          "type": "miss_3"
+        },
+        "-P7nXUDEpyht1RwGH5Ln": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161008555,
+          "type": "miss_3"
+        },
+        "-P7nXWC1pTCsa9po_DnC": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796161016670,
+          "type": "miss_3"
+        },
+        "-P7nX_LEz8BH22q1sUQj": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161033643,
+          "type": "miss_2"
+        },
+        "-P7nXfQ0RDjKK3t6nu6o": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161058525,
+          "type": "miss_3"
+        },
+        "-P7nXjsLsPBYsXbGYwE0": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161076786,
+          "type": "miss_2"
+        },
+        "-P7nXr11lyaMMlKS3ImL": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161106078,
+          "type": "miss_2"
+        },
+        "-P7nXw05HZFLKyYd24B0": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161126498,
+          "type": "miss_3"
+        },
+        "-P7nXwueFbl-dMYBoTuJ": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161130182,
+          "type": "points_2"
+        },
+        "-P7nY-xB5NNfa02x9agw": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796161146728,
+          "type": "points_3"
+        },
+        "-P7nY5mB3wv_Y09DoO7o": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161170600,
+          "type": "miss_3"
+        },
+        "-P7nY8823j_6nwBcDC18": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161180255,
+          "type": "miss_3"
+        },
+        "-P7nYCTLRkwXmT2ZtHFO": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161198002,
+          "type": "assists"
+        },
+        "-P7nYCzq8Wd4DoShXo0_": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161200146,
+          "type": "points_2"
+        },
+        "-P7nYF5mq_6FUrMYAZLv": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796161208782,
+          "type": "miss_3"
+        },
+        "-P7nYIEMVirRvciFGmeU": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161221618,
+          "type": "miss_3"
+        },
+        "-P7nYM_WAp8ZnHPuY512": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161239421,
+          "type": "points_2"
+        },
+        "-P7nYQKmy2c_ovtqOuIw": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161254798,
+          "type": "miss_3"
+        },
+        "-P7nYT_1gRtpjXC0xDs5": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796161268062,
+          "type": "miss_2"
+        },
+        "-P7nYUtibN3HJQHcLYYh": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161273482,
+          "type": "points_3"
+        },
+        "-P7nYVP6CRBqw5lhN_HQ": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796161275555,
+          "type": "assists"
+        },
+        "-P7nY_rno8Oqdzq_TH23": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796161297935,
+          "type": "miss_3"
+        },
+        "-P7nYcnnkklOI85zEtCc": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796161309967,
+          "type": "miss_3"
+        },
+        "-P7nYj-89q9BmGKCIq8M": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161335333,
+          "type": "points_2"
+        },
+        "-P7nYmD-oy_LF-bEjyNU": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796161348508,
+          "type": "miss_2"
+        },
+        "-P7nYpS-7CcTL6tsTRjh": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161361756,
+          "type": "points_2"
+        },
+        "-P7nYprkQKLE96t1_F56": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161363468,
+          "type": "assists"
+        },
+        "-P7nYt89LBIGB-BP4m_c": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161376870,
+          "type": "miss_3"
+        },
+        "-P7nYxQ0ChWm58PWgdoi": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161394397,
+          "type": "miss_3"
+        },
+        "-P7nZ0oLdDALwymXbzWS": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161412402,
+          "type": "points_2"
+        },
+        "-P7nZ2V7Ty2rIRXzvasU": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161419300,
+          "type": "assists"
+        },
+        "-P7nZ41c2Hcb_gEc22p0": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161425603,
+          "type": "miss_2"
+        },
+        "-P7nZ6Gy6lGHfOk_mXMk": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796161434778,
+          "type": "steals"
+        },
+        "-P7nZ8UWBDpYtZV5aYeF": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161443837,
+          "type": "miss_3"
+        },
+        "-P7nZAwmFKXMLtdfp3Yy": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161453902,
+          "type": "points_2"
+        },
+        "-P7nZBMuD6L02g7bmcnL": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161455638,
+          "type": "assists"
+        },
+        "-P7nZGSyW9hPgbY5NYZk": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161476506,
+          "type": "points_2"
+        },
+        "-P7nZOjw-eZfsCVSALtr": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161510424,
+          "type": "miss_3"
+        },
+        "-P7nZQbrKzq8GKLGO-nR": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161518099,
+          "type": "miss_3"
+        },
+        "-P7nZTB_O2XWloq3cUGw": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161528641,
+          "type": "miss_3"
+        },
+        "-P7nZWCez4aART3Ua7Ww": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161540998,
+          "type": "assists"
+        },
+        "-P7nZWcb__Dvh5yOEFG-": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161542723,
+          "type": "points_2"
+        },
+        "-P7nZZeXZQjxPAI7z7mj": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796161555134,
+          "type": "miss_3"
+        },
+        "-P7nZctcP_TZ7_RBCLmd": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161572484,
+          "type": "miss_2"
+        },
+        "-P7nZeHyd0a07pSR1M0N": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161578202,
+          "type": "points_2"
+        },
+        "-P7nZimeRj9fSR66_-kU": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161596614,
+          "type": "blocks"
+        },
+        "-P7nZk3YOwxHwWspLiYL": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796161601855,
+          "type": "points_2"
+        },
+        "-P7nZo2fb4c3Alf_RmHX": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161618183,
+          "type": "miss_3"
+        },
+        "-P7nZq3lHoWp62XmX9lp": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161626445,
+          "type": "miss_3"
+        },
+        "-P7nZqvdLYSIokASbNGo": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161629957,
+          "type": "points_2"
+        },
+        "-P7nZy3Jzsz6uPomdOQi": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796161659183,
+          "type": "steals"
+        },
+        "-P7n_-3T6nnl8PKKNmuK": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161667386,
+          "type": "miss_2"
+        },
+        "-P7n_0zgo3_S2R925bvE": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796161675272,
+          "type": "miss_3"
+        },
+        "-P7n_7RUf-EEQujHaklU": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796161701691,
+          "type": "miss_2"
+        },
+        "-P7n_7wY5XKso3iP3iRl": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796161703743,
+          "type": "assists"
+        },
+        "-P7n_8UTArUNwnIzIuWo": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161705978,
+          "type": "points_3"
+        },
+        "-P7n_BxDMu9SFZ8PwwWv": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161720170,
+          "type": "points_2"
+        },
+        "-P7n_CaVVo0ekr3Sm4Sa": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161722812,
+          "type": "miss_3"
+        },
+        "-P7n_GMuD_9ayZMDsUao": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161738262,
+          "type": "points_3"
+        },
+        "-P7n_JzjF50G3fKG0yPw": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161753099,
+          "type": "points_2"
+        },
+        "-P7n_OU_dz94a0JHBusf": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161771521,
+          "type": "miss_3"
+        },
+        "-P7n_TEmsGUhHkywdL6S": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161790990,
+          "type": "miss_2"
+        },
+        "-P7n_VFXh1sNZvvJlHtd": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796161799230,
+          "type": "assists"
+        },
+        "-P7n_VmqX92mm_XZOL0F": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161801426,
+          "type": "points_2"
+        },
+        "-P7n_YYfDwfzAb6VDfMM": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796161812743,
+          "type": "miss_3"
+        },
+        "-P7n_hhOBG32kCFt7wML": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161854325,
+          "type": "miss_3"
+        },
+        "-P7n_jdBP69foFS87QYo": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796161862248,
+          "type": "points_3"
+        },
+        "-P7n_kSgJtU9fFbECIcN": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161865608,
+          "type": "assists"
+        },
+        "-P7n_o9hE2mmVPRuP0mX": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796161880777,
+          "type": "miss_3"
+        },
+        "-P7n_rzFGL1QrwWCgWKk": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796161896428,
+          "type": "miss_2"
+        },
+        "-P7n_yKdAz4mdmXzMRjZ": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796161922437,
+          "type": "miss_3"
+        },
+        "-P7na16eaLGrDNSgOZ49": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796161937926,
+          "type": "miss_3"
+        },
+        "-P7na5xnoyugh69DWle8": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796161957775,
+          "type": "miss_3"
+        },
+        "-P7na8kFNlDA_LL881Si": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161969196,
+          "type": "miss_2"
+        },
+        "-P7naBF6zLZwikPSkWPF": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161979427,
+          "type": "steals"
+        },
+        "-P7naCevg8PANWwx3b3e": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796161985239,
+          "type": "points_2"
+        },
+        "-P7naD85ZOGGj6HXy92y": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796161987170,
+          "type": "assists"
+        },
+        "-P7naGmwB7RudizqhT5J": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162002136,
+          "type": "miss_3"
+        },
+        "-P7naLq08AKINQ_ByxLc": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162022813,
+          "type": "miss_3"
+        },
+        "-P7naQQmS3cer5Jhbjxd": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796162041614,
+          "type": "miss_2"
+        },
+        "-P7naRsmgBaYnFQjLUCe": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162047566,
+          "type": "points_2"
+        },
+        "-P7naV0JSAPG8cj6JHIn": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796162060399,
+          "type": "points_2"
+        },
+        "-P7naVXe584_dlmmaHeQ": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162062534,
+          "type": "assists"
+        },
+        "-P7naYrh9lLFPVvonV8S": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796162076169,
+          "type": "miss_3"
+        },
+        "-P7naZGHTzQbreAGHwXF": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796162077806,
+          "type": "miss_3"
+        },
+        "-P7naeVTkHzBcogF4vxd": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162103354,
+          "type": "miss_3"
+        },
+        "-P7nah8YyXJbg2SUPEbT": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796162114175,
+          "type": "miss_2"
+        },
+        "-P7naku9JNR_yEUnVZfZ": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796162129574,
+          "type": "miss_3"
+        },
+        "-P7nao-71t3DbzijyPZ8": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796162142244,
+          "type": "miss_2"
+        },
+        "-P7narC6c54a2hmsnZpi": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162155363,
+          "type": "points_2"
+        },
+        "-P7navGHUCVlFsyam3HB": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796162172014,
+          "type": "points_2"
+        },
+        "-P7nazS_OXY7EdtpxCJw": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796162189185,
+          "type": "points_3"
+        },
+        "-P7nb4XpujybDqPfgtgo": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796162214097,
+          "type": "miss_2"
+        },
+        "-P7nb60iVHPx2QK7KWBm": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162220170,
+          "type": "points_2"
+        },
+        "-P7nbCX_TIz8x2hfR3Zd": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796162246849,
+          "type": "points_3"
+        },
+        "-P7nbCxiMAE-EatVVGqn": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796162248586,
+          "type": "assists"
+        },
+        "-P7nbH0PNSGrV6L45j-_": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796162265206,
+          "type": "points_2"
+        },
+        "-P7nbHZTYzI6JaviO-iZ": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162267449,
+          "type": "assists"
+        },
+        "-P7nbLzdR994tmup55qC": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162285573,
+          "type": "points_3"
+        },
+        "-P7nbPPX6JcKFWXvhZ_P": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796162299582,
+          "type": "miss_3"
+        },
+        "-P7nbUHDo6O5XmGaEEDN": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796162319530,
+          "type": "points_2"
+        },
+        "-P7nbV2ZObpBqy3cKnv5": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162322688,
+          "type": "assists"
+        },
+        "-P7nbXzvhKrwPXpWwpWt": {
+          "player": "ilic_nikola_2005",
+          "playerName": "Ilić Nikola",
+          "playerPhoto": "Ilic_Nikola.png",
+          "team": "Dragons",
+          "timestamp": 1796162334743,
+          "type": "points_3"
+        },
+        "-P7nbeXIhk39MrO64wr8": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796162365615,
+          "type": "miss_3"
+        },
+        "-P7nbhn1LaFZxUCHVcRB": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796162378974,
+          "type": "points_2"
+        },
+        "-P7nbooNQrKgLBArxmId": {
+          "player": "dobric_ognjen_2002",
+          "playerName": "Dobrić Ognjen",
+          "playerPhoto": "Dobric_Ognjen.png",
+          "team": "Lions",
+          "timestamp": 1796162407732,
+          "type": "miss_2"
+        },
+        "-P7nbstz8VvwhTUeVqXL": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162424475,
+          "type": "miss_2"
+        },
+        "-P7nbtOF5MkP1Bs4Y-Yu": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796162426476,
+          "type": "miss_3"
+        },
+        "-P7nbvwSC1qOm8VzxM3z": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796162436921,
+          "type": "miss_3"
+        },
+        "-P7nc-XPQ_YhRcovYX4l": {
+          "player": "subara_lazar_2005",
+          "playerName": "Šubara Lazar",
+          "playerPhoto": "Subara_Lazar.png",
+          "team": "Dragons",
+          "timestamp": 1796162455734,
+          "type": "miss_2"
+        },
+        "-P7nc2TDxxgOlLmnPWOX": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796162467754,
+          "type": "miss_2"
+        },
+        "-P7nc4qFOhDduvPh3jCo": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796162477484,
+          "type": "points_2"
+        },
+        "-P7nc5Guk5Y581a6QJSc": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796162479254,
+          "type": "assists"
+        },
+        "-P7nc9gysuZB6k9HMj0S": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796162497370,
+          "type": "points_3"
+        },
+        "-P7nc9zO5zQEJOfH5Ovx": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162498548,
+          "type": "assists"
+        },
+        "-P7ncEeTRpsjCG-6VQ4d": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162517690,
+          "type": "miss_2"
+        },
+        "-P7ncGEGasUxA0MQlv9y": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796162524141,
+          "type": "points_2"
+        },
+        "-P7ncND79OEmip19wo55": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796162552740,
+          "type": "points_2"
+        },
+        "-P7ncNmCiFBxeJTPofaZ": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162555049,
+          "type": "assists"
+        },
+        "-P7ncS8euOEh0r3FKmwn": {
+          "player": "raskovic_marko_2009",
+          "playerName": "Rašković Marko",
+          "playerPhoto": "Raskovic_Marko.png",
+          "team": "Dragons",
+          "timestamp": 1796162572934,
+          "type": "miss_3"
+        },
+        "-P7ncWy6RGdaEagEfwJ_": {
+          "player": "rajacic_filip_2000",
+          "playerName": "Rajačić Filip",
+          "playerPhoto": "Rajacic_Filip.png",
+          "team": "Lions",
+          "timestamp": 1796162592675,
+          "type": "points_3"
+        },
+        "-P7ncXPEcCsWRGFY-P-B": {
+          "player": "vujic_marko_1999",
+          "playerName": "Vujić Marko",
+          "playerPhoto": "Vujic_Marko.png",
+          "team": "Lions",
+          "timestamp": 1796162594475,
+          "type": "assists"
+        },
+        "-P7ncZq0pa51gjn32mxQ": {
+          "player": "stojanov_stefan_1999",
+          "playerName": "Stojanov Stefan",
+          "playerPhoto": "Stojanov_Stefan.png",
+          "team": "Dragons",
+          "timestamp": 1796162604444,
+          "type": "miss_2"
+        },
+        "-P7ncbJjnWbbBkOvZvkn": {
+          "player": "keskenovic_stefan_2000",
+          "playerName": "Keskenović Stefan",
+          "playerPhoto": "default_player.png",
+          "team": "Dragons",
+          "timestamp": 1796162614603,
+          "type": "points_2"
+        },
+        "-P7ncfZpLl1oMtwfbqTx": {
+          "player": "cvetinovic_nikola_2002",
+          "playerName": "Cvetinović Nikola",
+          "playerPhoto": "Cvetinovic_Nikola.png",
+          "team": "Lions",
+          "timestamp": 1796162632017,
+          "type": "points_2"
+        },
+        "-P7ncgNKQlFB9U4p0IjB": {
+          "player": "perunicic_mladen_1985",
+          "playerName": "Peruničić Mladen",
+          "playerPhoto": "Perunicic_Mladen.png",
+          "team": "Lions",
+          "timestamp": 1796162635313,
+          "type": "assists"
+        }
+      },
+      "gameInfo": {
+        "date": "01.12.2026",
+        "gameId": "2026-12-01_lions_vs_dragons",
+        "league": "5. kolo",
+        "location": "SC Meridiana 2",
+        "lvpPlayerIds": ["stojanov_stefan_1999", "keskenovic_stefan_2000"],
+        "mvpPlayerIds": ["vujic_marko_1999"],
+        "quarter": 1,
+        "round": 1,
+        "scoreA": 98,
+        "scoreB": 72,
+        "season": "2026/27",
+        "startTime": "22:00",
+        "status": "finished",
+        "teamA": "Lions",
+        "teamA_logo": "Black_Lions.png",
+        "teamB": "Dragons",
+        "teamB_logo": "White_Dragons.png",
+        "time": "10:00",
+        "ytLink": "https://www.youtube.com/watch?v=jHXyti3KZh8"
+      },
+      "lastScore": {
+        "player": "cvetinovic_nikola_2002",
+        "playerName": "Cvetinović Nikola",
+        "points": 2,
+        "shotType": "2PT",
+        "stats": {
+          "assists": 2,
+          "blocks": 0,
+          "efficiency": 0,
+          "fg_attempts": 18,
+          "fg_made": 8,
+          "fouls": 0,
+          "ft_attempts": 0,
+          "ft_made": 0,
+          "points": 17,
+          "rebounds_def": 0,
+          "rebounds_off": 0,
+          "steals": 1,
+          "three_attempts": 4,
+          "three_made": 1,
+          "turnovers": 0,
+          "two_attempts": 14,
+          "two_made": 7
+        },
+        "team": "Lions",
+        "timestamp": 1796162632017
+      },
+      "teams": {
+        "Dragons": {
+          "color": "white",
+          "logo": "White_Dragons.png",
+          "players": {
+            "ilic_nikola_2005": {
+              "birth_year": 2005,
+              "lvp_count": 0,
+              "mvp_count": 0,
+              "name": "Ilić Nikola",
+              "number": 5,
+              "photo": "Ilic_Nikola.png",
+              "playerId": "ilic_nikola_2005",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 26,
+                "fg_made": 6,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 14,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 16,
+                "three_made": 2,
+                "turnovers": 0,
+                "two_attempts": 10,
+                "two_made": 4
+              }
+            },
+            "keskenovic_stefan_2000": {
+              "birth_year": 2000,
+              "lvp_count": 1,
+              "lvp_games": ["2026-12-01_lions_vs_dragons"],
+              "mvp_count": 0,
+              "name": "Keskenović Stefan",
+              "number": 3,
+              "playerId": "keskenovic_stefan_2000",
+              "stats": {
+                "assists": 1,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 19,
+                "fg_made": 7,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 14,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 2,
+                "three_attempts": 7,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 12,
+                "two_made": 7
+              }
+            },
+            "raskovic_marko_2009": {
+              "birth_year": 2009,
+              "lvp_count": 0,
+              "mvp_count": 0,
+              "name": "Rašković Marko",
+              "number": 7,
+              "photo": "Raskovic_Marko.png",
+              "playerId": "raskovic_marko_2009",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 18,
+                "fg_made": 6,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 15,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 1,
+                "three_attempts": 11,
+                "three_made": 3,
+                "turnovers": 0,
+                "two_attempts": 7,
+                "two_made": 3
+              }
+            },
+            "stojanov_stefan_1999": {
+              "birth_year": 1999,
+              "lvp_count": 1,
+              "lvp_games": ["2026-12-01_lions_vs_dragons"],
+              "mvp_count": 1,
+              "mvp_games": ["2026-11-03_lions_vs_dragons"],
+              "name": "Stojanov Stefan",
+              "number": 30,
+              "photo": "Stojanov_Stefan.png",
+              "playerId": "stojanov_stefan_1999",
+              "stats": {
+                "assists": 5,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 29,
+                "fg_made": 8,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 20,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 1,
+                "three_attempts": 19,
+                "three_made": 4,
+                "turnovers": 0,
+                "two_attempts": 10,
+                "two_made": 4
+              }
+            },
+            "subara_lazar_2005": {
+              "birth_year": 2000,
+              "lvp_count": 0,
+              "mvp_count": 0,
+              "name": "Šubara Lazar",
+              "number": 2,
+              "photo": "Subara_Lazar.png",
+              "playerId": "subara_lazar_2005",
+              "stats": {
+                "assists": 5,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 18,
+                "fg_made": 4,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 9,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 2,
+                "three_attempts": 9,
+                "three_made": 1,
+                "turnovers": 0,
+                "two_attempts": 9,
+                "two_made": 3
+              }
+            }
+          },
+          "team_stats": {
+            "assists": 11,
+            "blocks": 0,
+            "fg_attempts": 110,
+            "fg_made": 31,
+            "ft_attempts": 0,
+            "ft_made": 0,
+            "points": 72,
+            "rebounds_def": 0,
+            "rebounds_off": 0,
+            "steals": 6,
+            "three_attempts": 62,
+            "three_made": 10,
+            "turnovers": 0,
+            "two_attempts": 48,
+            "two_made": 21
+          }
+        },
+        "Lions": {
+          "color": "black",
+          "logo": "Black_Lions.png",
+          "players": {
+            "cvetinovic_nikola_2002": {
+              "birth_year": 2002,
+              "lvp_count": 1,
+              "lvp_games": ["2026-11-03_lions_vs_dragons"],
+              "mvp_count": 0,
+              "name": "Cvetinović Nikola",
+              "number": 33,
+              "photo": "Cvetinovic_Nikola.png",
+              "playerId": "cvetinovic_nikola_2002",
+              "stats": {
+                "assists": 2,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 18,
+                "fg_made": 8,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 17,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 1,
+                "three_attempts": 4,
+                "three_made": 1,
+                "turnovers": 0,
+                "two_attempts": 14,
+                "two_made": 7
+              }
+            },
+            "dobric_ognjen_2002": {
+              "birth_year": 2002,
+              "lvp_count": 0,
+              "mvp_count": 0,
+              "name": "Dobrić Ognjen",
+              "number": 8,
+              "photo": "Dobric_Ognjen.png",
+              "playerId": "dobric_ognjen_2002",
+              "stats": {
+                "assists": 6,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 18,
+                "fg_made": 8,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 16,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 3,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 15,
+                "two_made": 8
+              }
+            },
+            "perunicic_mladen_1985": {
+              "birth_year": 1985,
+              "lvp_count": 0,
+              "mvp_count": 1,
+              "mvp_games": ["2026-11-10_lions_vs_dragons"],
+              "name": "Peruničić Mladen",
+              "number": 16,
+              "photo": "Perunicic_Mladen.png",
+              "playerId": "perunicic_mladen_1985",
+              "stats": {
+                "assists": 7,
+                "blocks": 1,
+                "efficiency": 0,
+                "fg_attempts": 22,
+                "fg_made": 11,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 24,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 4,
+                "three_attempts": 7,
+                "three_made": 2,
+                "turnovers": 0,
+                "two_attempts": 15,
+                "two_made": 9
+              }
+            },
+            "rajacic_filip_2000": {
+              "birth_year": 2000,
+              "lvp_count": 0,
+              "mvp_count": 0,
+              "name": "Rajačić Filip",
+              "number": 15,
+              "photo": "Rajacic_Filip.png",
+              "playerId": "rajacic_filip_2000",
+              "stats": {
+                "assists": 1,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 23,
+                "fg_made": 9,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 23,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 17,
+                "three_made": 5,
+                "turnovers": 0,
+                "two_attempts": 6,
+                "two_made": 4
+              }
+            },
+            "vujic_marko_1999": {
+              "birth_year": 1999,
+              "lvp_count": 0,
+              "mvp_count": 1,
+              "mvp_games": ["2026-11-10_lions_vs_dragons"],
+              "name": "Vujić Marko",
+              "number": 1,
+              "photo": "Vujic_Marko.png",
+              "playerId": "vujic_marko_1999",
+              "stats": {
+                "assists": 12,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 12,
+                "fg_made": 8,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 18,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 1,
+                "three_attempts": 5,
+                "three_made": 2,
+                "turnovers": 0,
+                "two_attempts": 7,
+                "two_made": 6
+              }
+            }
+          },
+          "team_stats": {
+            "assists": 28,
+            "blocks": 1,
+            "fg_attempts": 93,
+            "fg_made": 44,
+            "ft_attempts": 0,
+            "ft_made": 0,
+            "points": 98,
+            "rebounds_def": 0,
+            "rebounds_off": 0,
+            "steals": 6,
+            "three_attempts": 36,
+            "three_made": 10,
+            "turnovers": 0,
+            "two_attempts": 57,
+            "two_made": 34
+          }
+        }
+      }
+    },
+    "2026-12-08_lions_vs_dragons": {
+      "gameInfo": {
+        "date": "08.12.2026",
+        "gameId": "2026-12-08_lions_vs_dragons",
+        "league": "6. kolo",
+        "location": "SC Meridiana 2",
+        "quarter": 1,
+        "round": 6,
+        "scoreA": 0,
+        "scoreB": 0,
+        "season": "2026/27",
+        "startTime": "22:00",
+        "status": "live",
+        "teamA": "Lions",
+        "teamA_logo": "Black_Lions.png",
+        "teamB": "Dragons",
+        "teamB_logo": "White_Dragons.png",
+        "time": "10:00"
+      },
+      "teams": {
+        "Lions": {
+          "color": "black",
+          "logo": "Black_Lions.png",
+
+          "players": {
+            "merdovic_stefan_2002": {
+              "birth_year": 2002,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Merdović Stefan",
+              "number": 31,
+              "photo": "Merdovic_Stefan.png",
+              "playerId": "merdovic_stefan_2002",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "cvetinovic_nikola_2002": {
+              "birth_year": 2002,
+              "mvp_count": 0,
+              "lvp_count": 1,
+              "lvp_games": ["2026-11-03_lions_vs_dragons"],
+              "name": "Cvetinović Nikola",
+              "number": 33,
+              "photo": "Cvetinovic_Nikola.png",
+              "playerId": "cvetinovic_nikola_2002",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "rajacic_filip_2000": {
+              "birth_year": 2000,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Rajačić Filip",
+              "number": 15,
+              "photo": "Rajacic_Filip.png",
+              "playerId": "rajacic_filip_2000",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "perunicic_mladen_1985": {
+              "birth_year": 1985,
+              "mvp_count": 1,
+              "mvp_games": ["2026-11-10_lions_vs_dragons"],
+              "lvp_count": 0,
+              "name": "Peruničić Mladen",
+              "number": 16,
+              "photo": "Perunicic_Mladen.png",
+              "playerId": "perunicic_mladen_1985",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "dobric_ognjen_2002": {
+              "birth_year": 2002,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Dobrić Ognjen",
+              "number": 8,
+              "photo": "Dobric_Ognjen.png",
+              "playerId": "dobric_ognjen_2002",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            }
+          },
+
+          "team_stats": {
+            "assists": 0,
+            "blocks": 0,
+            "fg_attempts": 0,
+            "fg_made": 0,
+            "ft_attempts": 0,
+            "ft_made": 0,
+            "points": 0,
+            "rebounds_def": 0,
+            "rebounds_off": 0,
+            "steals": 0,
+            "three_attempts": 0,
+            "three_made": 0,
+            "turnovers": 0,
+            "two_attempts": 0,
+            "two_made": 0
+          }
+        },
+
+        "Dragons": {
+          "color": "white",
+          "logo": "White_Dragons.png",
+          "players": {
+            "kovacevic_milos_2000": {
+              "birth_year": 2000,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Kovačević Miloš",
+              "number": 24,
+              "photo": "Kovacevic_Milos.png",
+              "playerId": "kovacevic_milos_2000",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "keskenovic_stefan_2000": {
+              "birth_year": 2000,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Keskenović Stefan",
+              "number": 3,
+              "playerId": "keskenovic_stefan_2000",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "subara_lazar_2005": {
+              "birth_year": 2000,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Šubara Lazar",
+              "number": 2,
+              "photo": "Subara_Lazar.png",
+              "playerId": "subara_lazar_2005",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "stojanov_stefan_1999": {
+              "birth_year": 1999,
+              "mvp_count": 1,
+              "mvp_games": ["2026-11-03_lions_vs_dragons"],
+              "lvp_count": 0,
+              "name": "Stojanov Stefan",
+              "number": 30,
+              "photo": "Stojanov_Stefan.png",
+              "playerId": "stojanov_stefan_1999",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            },
+
+            "lazarevic_srdjan_2000": {
+              "birth_year": 2000,
+              "mvp_count": 0,
+              "lvp_count": 0,
+              "name": "Lazarević Srdjan",
+              "number": 38,
+              "photo": "Lazarevic_Srdjan.png",
+              "playerId": "lazarevic_srdjan_2000",
+              "stats": {
+                "assists": 0,
+                "blocks": 0,
+                "efficiency": 0,
+                "fg_attempts": 0,
+                "fg_made": 0,
+                "fouls": 0,
+                "ft_attempts": 0,
+                "ft_made": 0,
+                "points": 0,
+                "rebounds_def": 0,
+                "rebounds_off": 0,
+                "steals": 0,
+                "three_attempts": 0,
+                "three_made": 0,
+                "turnovers": 0,
+                "two_attempts": 0,
+                "two_made": 0
+              }
+            }
+          },
+
+          "team_stats": {
+            "assists": 0,
+            "blocks": 0,
+            "fg_attempts": 0,
+            "fg_made": 0,
+            "ft_attempts": 0,
+            "ft_made": 0,
+            "points": 0,
+            "rebounds_def": 0,
+            "rebounds_off": 0,
+            "steals": 0,
+            "three_attempts": 0,
+            "three_made": 0,
+            "turnovers": 0,
+            "two_attempts": 0,
+            "two_made": 0
+          }
+        }
+      }
     }
   }
 }
