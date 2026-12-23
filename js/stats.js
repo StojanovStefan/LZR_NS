@@ -61,22 +61,16 @@ function is3x3Game() {
     .toLowerCase()
     .replace(/[\s_-]/g, "");
 
-  if (
-    type === "3x3" ||
-    type === "3v3" ||
-    type === "3" ||
-    gameInfo.is3x3 === true
-  ) {
+  if (type === "3x3" || type === "3v3" || type === "3") {
     return true;
   }
 
-  if (
-    type === "5x5" ||
-    type === "5v5" ||
-    type === "5" ||
-    gameInfo.is3x3 === false
-  ) {
+  if (type === "5x5" || type === "5v5" || type === "5") {
     return false;
+  }
+
+  if (typeof gameInfo.is3x3Game === "boolean") {
+    return gameInfo.is3x3Game;
   }
 
   return /(?:^|[_-])3x3(?:[_-]|$)/i.test(gameId);
@@ -811,8 +805,8 @@ function renderStats(teams) {
 
   const sortedTeamNames = orderedTeams.filter((t) => teams[t]);
 
-  const firstShotLabel = is3x3() ? "1P" : "2P";
-  const secondShotLabel = is3x3() ? "2P" : "3P";
+  const firstShotLabel = is3x3Game() ? "1P" : "2P";
+  const secondShotLabel = is3x3Game() ? "2P" : "3P";
 
   for (const teamName of sortedTeamNames) {
     const team = teams[teamName];
@@ -1109,8 +1103,6 @@ function getTeamTotals(team) {
     });
   });
 
-  // Ako postoje posebno sačuvani team_stats,
-  // koristimo ih za polja koja postoje u bazi.
   const saved = team?.team_stats || {};
 
   fields.forEach((field) => {
@@ -1119,7 +1111,7 @@ function getTeamTotals(team) {
     }
   });
 
-  if (is3x3()) {
+  if (is3x3Game()) {
     if (saved.one_made != null) {
       totals.two_made = num(saved.one_made);
     }
@@ -1135,6 +1127,11 @@ function getTeamTotals(team) {
     if (saved.two_point_attempts != null) {
       totals.three_attempts = num(saved.two_point_attempts);
     }
+
+    // FG računamo tek nakon učitavanja 3x3 šuteva.
+    totals.fg_made = totals.two_made + totals.three_made;
+
+    totals.fg_attempts = totals.two_attempts + totals.three_attempts;
   }
 
   return totals;
