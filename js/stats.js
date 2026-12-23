@@ -20,12 +20,17 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
+// ==============================
+// GAME ID
+// ==============================
+
 function getQueryParam(param) {
   const urlParams = new URLSearchParams(window.location.search);
   return urlParams.get(param);
 }
 
 const gameId = getQueryParam("id");
+
 if (!gameId) {
   document.body.innerHTML = "<p>No game selected.</p>";
   throw new Error("No game ID provided in URL");
@@ -34,19 +39,256 @@ if (!gameId) {
 let orderedTeams = [];
 let globalTeams = {};
 let gameInfo = null;
-
-// ==============================
-// GAME CHARTS
-// ==============================
+let latestEvents = {};
 
 let scoreChart = null;
 let leadChart = null;
-let latestEvents = {};
 
+const TEAM_A_COLOR = "#303030";
+const TEAM_B_COLOR = "#a8e52d";
+const TIE_COLOR = "#94A3B8";
+
+// ==============================
+// GAME TYPE: 3x3 / 5x5
+// ==============================
+
+function is3x3Game() {
+  if (!gameInfo) return false;
+
+  const type = String(
+    gameInfo.gameType ?? gameInfo.format ?? gameInfo.type ?? "",
+  )
+    .toLowerCase()
+    .replace(/[\s_-]/g, "");
+
+  if (
+    type === "3x3" ||
+    type === "3v3" ||
+    type === "3" ||
+    gameInfo.is3x3 === true
+  ) {
+    return true;
+  }
+
+  if (
+    type === "5x5" ||
+    type === "5v5" ||
+    type === "5" ||
+    gameInfo.is3x3 === false
+  ) {
+    return false;
+  }
+
+  return /(?:^|[_-])3x3(?:[_-]|$)/i.test(gameId);
+}
+
+function getGameType() {
+  return is3x3Game() ? "3x3" : "5x5";
+}
+
+function getPointsMap() {
+  if (is3x3Game()) {
+    return {
+      points_1: 1,
+      points_2: 1,
+      points_3: 2,
+    };
+  }
+
+  return {
+    points_1: 1,
+    points_2: 2,
+    points_3: 3,
+  };
+}
+
+// ==============================
+// POMOĆNE FUNKCIJE
+// ==============================
+
+function num(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getTeamName(teamId) {
+  const team = globalTeams[teamId];
+
+  if (team?.name) return team.name;
+
+  if (teamId === "black_lions") return "Lions";
+  if (teamId === "white_dragons") return "Dragons";
+
+  return teamId || "Nepoznata ekipa";
+}
+
+function getTeamLogo(teamId) {
+  const team = globalTeams[teamId];
+
+  if (team?.logo) return team.logo;
+
+  if (teamId === orderedTeams[0]) {
+    return gameInfo?.teamA_logo || "default.png";
+  }
+
+  if (teamId === orderedTeams[1]) {
+    return gameInfo?.teamB_logo || "default.png";
+  }
+
+  return "default.png";
+}
+
+function getPlayerPhoto(player) {
+  return `team_logo/${player?.photo || "default_player.png"}`;
+}
+
+function getPlayerStats(player) {
+  const s = player?.stats || {};
+
+  const stats = {
+    fg_made: num(s.fg_made),
+    fg_attempts: num(s.fg_attempts),
+
+    two_made: num(s.two_made),
+    two_attempts: num(s.two_attempts),
+
+    three_made: num(s.three_made),
+    three_attempts: num(s.three_attempts),
+
+    ft_made: num(s.ft_made),
+    ft_attempts: num(s.ft_attempts),
+
+    rebounds_off: num(s.rebounds_off),
+    rebounds_def: num(s.rebounds_def),
+
+    assists: num(s.assists),
+    turnovers: num(s.turnovers),
+    steals: num(s.steals),
+    blocks: num(s.blocks),
+    points: num(s.points),
+  };
+
+  // Podrška za posebno sačuvane 3x3 šuteve.
+  if (is3x3Game()) {
+    if (s.one_made != null) {
+      stats.two_made = num(s.one_made);
+    }
+
+    if (s.one_attempts != null) {
+      stats.two_attempts = num(s.one_attempts);
+    }
+
+    if (s.two_point_made != null) {
+      stats.three_made = num(s.two_point_made);
+    }
+
+    if (s.two_point_attempts != null) {
+      stats.three_attempts = num(s.two_point_attempts);
+    }
+  }
+
+  // Ako FG nije posebno sačuvan, računamo ga.
+  if (s.fg_made == null) {
+    stats.fg_made = stats.two_made + stats.three_made;
+  }
+
+  if (s.fg_attempts == null) {
+    stats.fg_attempts = stats.two_attempts + stats.three_attempts;
+  }
+
+  // Ako points nije sačuvan, računamo poene.
+  if (s.points == null) {
+    stats.points = is3x3Game()
+      ? stats.two_made + stats.three_made * 2 + stats.ft_made
+      : stats.two_made * 2 + stats.three_made * 3 + stats.ft_made;
+  }
+
+  return stats;
+}
+
+function calculateEFF(s) {
+  return (
+    s.points +
+    s.rebounds_off +
+    s.rebounds_def +
+    s.assists +
+    s.steals +
+    s.blocks -
+    s.turnovers -
+    (s.fg_attempts - s.fg_made) -
+    (s.ft_attempts - s.ft_made)
+  );
+}
+
+function percentage(made, attempts) {
+  if (!attempts) return "0%";
+
+  return `${Math.round((made / attempts) * 100)}%`;
+}
+
+function percentageNumber(made, attempts) {
+  if (!attempts) return 0;
+
+  return Number(((made / attempts) * 100).toFixed(1));
+}
+
+function getEventTeam(ev) {
+  if (!ev) return null;
+
+  if (orderedTeams.includes(ev.team)) {
+    return ev.team;
+  }
+
+  for (const teamName of orderedTeams) {
+    const players = globalTeams[teamName]?.players || {};
+
+    const found = Object.values(players).some((p) => {
+      if (ev.playerId != null && p.playerId != null) {
+        return String(p.playerId) === String(ev.playerId);
+      }
+
+      return p.name === ev.playerName;
+    });
+
+    if (found) return teamName;
+  }
+
+  return null;
+}
+
+function getEventPlayer(ev, teamName) {
+  const players = globalTeams[teamName]?.players || {};
+
+  return Object.values(players).find((p) => {
+    if (ev.playerId != null && p.playerId != null) {
+      return String(p.playerId) === String(ev.playerId);
+    }
+
+    return p.name === ev.playerName;
+  });
+}
+
+function getSortedEvents(events) {
+  return Object.values(events || {}).sort(
+    (a, b) => num(a.timestamp) - num(b.timestamp),
+  );
+}
+
+// ==============================
 // KOPIRANJE BROADCAST LINKA
+// ==============================
+
 window.copyBroadcastLink = async function () {
   if (!gameId) {
-    console.error("gameId nije definisan!");
     showTemporaryNotification("ID utakmice nije dostupan!");
     return;
   }
@@ -61,8 +303,8 @@ window.copyBroadcastLink = async function () {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(link);
     } else {
-      // Rezervna metoda za kopiranje
       const textarea = document.createElement("textarea");
+
       textarea.value = link;
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
@@ -73,7 +315,9 @@ window.copyBroadcastLink = async function () {
       const success = document.execCommand("copy");
       textarea.remove();
 
-      if (!success) throw new Error("Kopiranje nije uspelo");
+      if (!success) {
+        throw new Error("Kopiranje nije uspelo");
+      }
     }
 
     showTemporaryNotification("Broadcast link je kopiran!");
@@ -84,7 +328,10 @@ window.copyBroadcastLink = async function () {
   }
 };
 
-// OTVARANJE YOUTUBE LINKA
+// ==============================
+// YOUTUBE LINK
+// ==============================
+
 window.openYoutubeLink = function () {
   const youtubeUrl = gameInfo?.ytLink;
 
@@ -100,7 +347,6 @@ window.openYoutubeLink = function () {
       throw new Error("Neispravan YouTube link");
     }
 
-    // Otvaranje mora biti direktno u okviru korisničkog klika
     const newTab = window.open(url.href, "_blank");
 
     if (!newTab) {
@@ -112,19 +358,28 @@ window.openYoutubeLink = function () {
   }
 };
 
+// ==============================
+// NOTIFIKACIJE
+// ==============================
+
 function showTemporaryNotification(message) {
   const notification = document.createElement("div");
+
   notification.textContent = message;
   notification.style.position = "fixed";
   notification.style.bottom = "20px";
   notification.style.right = "20px";
+
   notification.style.background =
     "linear-gradient(135deg, #315b80 0%, #172b43 100%)";
+
   notification.style.color = "#ffffff";
   notification.style.border = "1px solid #315b80";
   notification.style.padding = "12px 18px";
   notification.style.borderRadius = "10px";
+
   notification.style.boxShadow = "0 4px 12px rgba(23, 43, 67, 0.3)";
+
   notification.style.fontWeight = "400";
   notification.style.zIndex = 9999;
   notification.style.opacity = "0";
@@ -138,25 +393,16 @@ function showTemporaryNotification(message) {
 
   setTimeout(() => {
     notification.style.opacity = "0";
-    notification.addEventListener("transitionend", () => {
+
+    setTimeout(() => {
       notification.remove();
-    });
+    }, 300);
   }, 2000);
 }
 
-onValue(ref(db, `games/${gameId}/teams`), (snap) => {
-  globalTeams = snap.val() || {};
-  renderStats(globalTeams);
-  renderTotals(globalTeams);
-  if (gameInfo) renderGameHeader(gameInfo);
-});
-
-onValue(ref(db, `games/${gameId}/gameInfo`), (snap) => {
-  const info = snap.val() || {};
-  orderedTeams = [info.teamA, info.teamB];
-  gameInfo = info;
-  renderGameHeader(info);
-});
+// ==============================
+// NAJBOLJI IGRAČI - MVP
+// ==============================
 
 function findBestPlayers(team) {
   if (!team) return [];
@@ -168,31 +414,22 @@ function findBestPlayers(team) {
 
   for (const number in players) {
     const p = players[number];
-    const s = p.stats || {};
+    const s = getPlayerStats(p);
 
-    const eff =
-      Number(s.points || 0) +
-      Number(s.rebounds_off || 0) +
-      Number(s.rebounds_def || 0) +
-      Number(s.assists || 0) +
-      Number(s.steals || 0) +
-      Number(s.blocks || 0) -
-      Number(s.turnovers || 0) -
-      (Number(s.fg_attempts || 0) -
-        Number(s.fg_made || 0) +
-        Number(s.ft_attempts || 0) -
-        Number(s.ft_made || 0));
+    const eff = calculateEFF(s);
 
     const player = {
       playerId: p.playerId,
       name: p.name || "",
-      number: p.number || number,
+      number: p.number ?? number,
       photo: p.photo || "default_player.png",
-      points: Number(s.points || 0),
-      rebounds: Number(s.rebounds_off || 0) + Number(s.rebounds_def || 0),
-      assists: Number(s.assists || 0),
-      steals: Number(s.steals || 0),
-      blocks: Number(s.blocks || 0),
+
+      points: s.points,
+      rebounds: s.rebounds_off + s.rebounds_def,
+      assists: s.assists,
+      steals: s.steals,
+      blocks: s.blocks,
+      eff,
     };
 
     if (eff > maxEff) {
@@ -206,8 +443,12 @@ function findBestPlayers(team) {
   return bestPlayers;
 }
 
+// ==============================
+// MVP PLAYER CARD
+// ==============================
+
 function createPlayerCard(player, team, title, type, teamName, teamid) {
-  if (!player) return "";
+  if (!player || !team) return "";
 
   teamName = teamName || "Nepoznata ekipa";
 
@@ -215,26 +456,29 @@ function createPlayerCard(player, team, title, type, teamName, teamid) {
     <div class="mvp-block ${type}">
 
       <div class="mvp-player"
-        onclick="window.location.href='playerProfile.html?id=${player.playerId}'">
+        onclick="window.location.href='playerProfile.html?id=${encodeURIComponent(player.playerId ?? "")}'">
 
         <div class="mvp-player-info">
 
           <img
             class="mvp-player-photo"
-            src="team_logo/${player.photo}"
+            src="${escapeHtml(getPlayerPhoto(player))}"
             onerror="this.onerror=null;this.src='team_logo/default_player.png';"
-            alt="${player.name}"
+            alt="${escapeHtml(player.name)}"
           >
 
           <div class="mvp-player-details">
 
             <div class="mvp-player-name">
-              <span class="mvp-number">#${player.number}</span>
-              ${player.name}
+              <span class="mvp-number">
+                #${escapeHtml(player.number)}
+              </span>
+
+              ${escapeHtml(player.name)}
             </div>
 
             <div class="mvp-player-label">
-              ${title}
+              ${escapeHtml(title)}
             </div>
 
           </div>
@@ -269,19 +513,18 @@ function createPlayerCard(player, team, title, type, teamName, teamid) {
 
         </div>
 
-       <div class="mvp-team-logo"
-        onclick="event.stopPropagation(); window.location.href='teamProfile.html?id=${teamid}'"
-        style="cursor: pointer;"
-       >
+        <div class="mvp-team-logo"
+          onclick="event.stopPropagation(); window.location.href='teamProfile.html?id=${encodeURIComponent(teamid)}'"
+          style="cursor:pointer;">
 
           <img
-            src="team_logo/${team.logo || "default_team.png"}"
-            onerror="this.onerror=null;this.src='team_logo/default_team.png';"
+            src="team_logo/${escapeHtml(getTeamLogo(teamid))}"
+            onerror="this.onerror=null;this.src='team_logo/default.png';"
             alt="Logo ekipe"
           >
 
           <span class="mvp-team-name">
-            ${teamName}
+            ${escapeHtml(teamName)}
           </span>
 
         </div>
@@ -291,23 +534,31 @@ function createPlayerCard(player, team, title, type, teamName, teamid) {
   `;
 }
 
+// ==============================
+// GAME HEADER
+// ==============================
+
 function renderGameHeader(info) {
-  // Zaustavi prethodno smenjivanje
+  const container = document.getElementById("gameHeader");
+
+  if (!container) return;
+
   if (window.mvpRotationInterval) {
     clearInterval(window.mvpRotationInterval);
     window.mvpRotationInterval = null;
   }
 
   if (!info || !info.teamA || !info.teamB) {
-    document.getElementById("gameHeader").innerHTML =
-      "<p>Podaci o utakmici nisu dostupni.</p>";
+    container.innerHTML = "<p>Podaci o utakmici nisu dostupni.</p>";
+
     return;
   }
 
-  const container = document.getElementById("gameHeader");
-
   const date = info.date || "";
   const startTime = info.startTime || "";
+
+  const teamA = info.teamA;
+  const teamB = info.teamB;
 
   let mvpHtml = "";
 
@@ -323,92 +574,75 @@ function renderGameHeader(info) {
   let winnerName = "";
   let loserName = "";
 
-  // MVP kartice prikazujemo samo kada je utakmica završena
-  if (
-    info.status === "finished" &&
-    globalTeams[info.teamA] &&
-    globalTeams[info.teamB]
-  ) {
-    const scoreA = Number(info.scoreA ?? 0);
-    const scoreB = Number(info.scoreB ?? 0);
+  if (info.status === "finished" && globalTeams[teamA] && globalTeams[teamB]) {
+    const scoreA = num(info.scoreA);
+    const scoreB = num(info.scoreB);
 
-    winnerTeam = scoreA >= scoreB ? info.teamA : info.teamB;
-    loserTeam = winnerTeam === info.teamA ? info.teamB : info.teamA;
+    // Kod nerešenog rezultata ne proglašavamo pobednika.
+    if (scoreA !== scoreB) {
+      winnerTeam = scoreA > scoreB ? teamA : teamB;
+      loserTeam = winnerTeam === teamA ? teamB : teamA;
 
-    winningTeam = globalTeams[winnerTeam];
-    losingTeam = globalTeams[loserTeam];
+      winningTeam = globalTeams[winnerTeam];
+      losingTeam = globalTeams[loserTeam];
 
-    // Svi igrači sa najboljim indeksom
-    winnerPlayers = findBestPlayers(winningTeam);
-    loserPlayers = findBestPlayers(losingTeam);
+      winnerPlayers = findBestPlayers(winningTeam);
+      loserPlayers = findBestPlayers(losingTeam);
 
-    winnerName =
-      winnerTeam === "black_lions"
-        ? "Lions"
-        : winnerTeam === "white_dragons"
-          ? "Dragons"
-          : winnerTeam;
+      winnerName = getTeamName(winnerTeam);
+      loserName = getTeamName(loserTeam);
 
-    loserName =
-      loserTeam === "black_lions"
-        ? "Lions"
-        : loserTeam === "white_dragons"
-          ? "Dragons"
-          : loserTeam;
+      mvpHtml = `
+        <div id="mvpWinnerSlot">
+          ${createPlayerCard(
+            winnerPlayers[0],
+            winningTeam,
+            "IGRAČ UTAKMICE",
+            "mvp-winner",
+            winnerName,
+            winnerTeam,
+          )}
+        </div>
 
-    // Početni prikaz - prvi igrač izjednačenih
-    mvpHtml = `
-      <div id="mvpWinnerSlot">
-        ${createPlayerCard(
-          winnerPlayers[0],
-          winningTeam,
-          "IGRAČ UTAKMICE",
-          "mvp-winner",
-          winnerName,
-          winnerTeam,
-        )}
-      </div>
-
-      <div id="mvpLoserSlot">
-        ${createPlayerCard(
-          loserPlayers[0],
-          losingTeam,
-          "ISTAKNUTI IGRAČ",
-          "mvp-loser",
-          loserName,
-          loserTeam,
-        )}
-      </div>
-    `;
+        <div id="mvpLoserSlot">
+          ${createPlayerCard(
+            loserPlayers[0],
+            losingTeam,
+            "ISTAKNUTI IGRAČ",
+            "mvp-loser",
+            loserName,
+            loserTeam,
+          )}
+        </div>
+      `;
+    }
   }
-
-  // GLAVNI HEADER
 
   container.innerHTML = `
     <div class="game-header">
 
       <div class="game-info">
-        📍 ${info.location || "Nepoznato"} •
-        📅 ${date} •
-        🕒 ${startTime} •
+
+        📍 ${escapeHtml(info.location || "Nepoznato")} •
+        📅 ${escapeHtml(date)} •
+        🕒 ${escapeHtml(startTime)} •
 
         <span
           class="live-broadcast"
           onclick="event.stopPropagation(); window.copyBroadcastLink()"
           title="Kopiraj broadcast link"
-          style="cursor:pointer;"
+          style="cursor:pointer"
         >🎦</span>
-
-        •
 
         ${
           info.ytLink
             ? `
+              •
               <span
                 class="yt-broadcast"
                 onclick="event.stopPropagation(); window.openYoutubeLink()"
                 title="Otvori YouTube prenos"
-                style="cursor:pointer;"
+                style="cursor:pointer"
               >📺</span>
             `
             : ""
@@ -419,15 +653,18 @@ function renderGameHeader(info) {
       <div class="teams">
 
         <div class="team-block">
+
           <img
-            src="team_logo/${info.teamA_logo || "default.png"}"
+            src="team_logo/${escapeHtml(getTeamLogo(teamA))}"
             class="big-logo"
-            onclick="event.stopPropagation(); window.location.href='teamProfile.html?id=${info.teamA}'"
+            onerror="this.onerror=null;this.src='team_logo/default.png';"
+            onclick="event.stopPropagation(); window.location.href='teamProfile.html?id=${encodeURIComponent(teamA)}'"
           >
 
           <div class="team-name-large">
-            ${info.teamA}
+            ${escapeHtml(getTeamName(teamA))}
           </div>
+
         </div>
 
         <div class="score-big-container">
@@ -439,21 +676,25 @@ function renderGameHeader(info) {
           }
 
           <div class="score-big">
-            ${info.scoreA ?? "-"} : ${info.scoreB ?? "-"}
+            ${escapeHtml(info.scoreA ?? "-")} :
+            ${escapeHtml(info.scoreB ?? "-")}
           </div>
 
         </div>
 
         <div class="team-block">
+
           <img
-            src="team_logo/${info.teamB_logo || "default.png"}"
+            src="team_logo/${escapeHtml(getTeamLogo(teamB))}"
             class="big-logo"
-            onclick="event.stopPropagation(); window.location.href='teamProfile.html?id=${info.teamB}'"
+            onerror="this.onerror=null;this.src='team_logo/default.png';"
+            onclick="event.stopPropagation(); window.location.href='teamProfile.html?id=${encodeURIComponent(teamB)}'"
           >
 
           <div class="team-name-large">
-            ${info.teamB}
+            ${escapeHtml(getTeamName(teamB))}
           </div>
+
         </div>
 
       </div>
@@ -463,7 +704,7 @@ function renderGameHeader(info) {
     </div>
   `;
 
-  // SMENJIVANJE IZJEDNAČENIH IGRAČA NA SVAKIH 3 SEKUNDE
+  // Rotacija izjednačenih igrača na 3 sekunde.
 
   if (
     info.status === "finished" &&
@@ -473,14 +714,13 @@ function renderGameHeader(info) {
     let loserIndex = 0;
 
     window.mvpRotationInterval = setInterval(() => {
-      // MVP pobedničke ekipe
       if (winnerPlayers.length > 1) {
         winnerIndex = (winnerIndex + 1) % winnerPlayers.length;
 
-        const winnerSlot = document.getElementById("mvpWinnerSlot");
+        const slot = document.getElementById("mvpWinnerSlot");
 
-        if (winnerSlot) {
-          winnerSlot.innerHTML = createPlayerCard(
+        if (slot) {
+          slot.innerHTML = createPlayerCard(
             winnerPlayers[winnerIndex],
             winningTeam,
             "IGRAČ UTAKMICE",
@@ -491,14 +731,13 @@ function renderGameHeader(info) {
         }
       }
 
-      // Istaknuti igrač poražene ekipe
       if (loserPlayers.length > 1) {
         loserIndex = (loserIndex + 1) % loserPlayers.length;
 
-        const loserSlot = document.getElementById("mvpLoserSlot");
+        const slot = document.getElementById("mvpLoserSlot");
 
-        if (loserSlot) {
-          loserSlot.innerHTML = createPlayerCard(
+        if (slot) {
+          slot.innerHTML = createPlayerCard(
             loserPlayers[loserIndex],
             losingTeam,
             "ISTAKNUTI IGRAČ",
@@ -512,17 +751,29 @@ function renderGameHeader(info) {
   }
 }
 
-function tryRenderAll() {
-  if (gameInfo && Object.keys(globalTeams).length) {
-    renderCategoryLeaders(globalTeams);
-    renderStats(globalTeams);
-    renderTotals(globalTeams);
-    renderGameHeader(gameInfo);
+// ==============================
+// FIREBASE RENDER
+// ==============================
 
-    // VAŽNO: napravi grafikone tek kada imamo ekipe i podatke
-    renderCharts(latestEvents);
+function tryRenderAll() {
+  if (!gameInfo || !orderedTeams[0] || !orderedTeams[1]) {
+    return;
   }
+
+  renderGameHeader(gameInfo);
+
+  if (!globalTeams[orderedTeams[0]] || !globalTeams[orderedTeams[1]]) {
+    return;
+  }
+
+  renderCategoryLeaders(globalTeams);
+  renderStats(globalTeams);
+  renderTotals(globalTeams);
+  renderTimeline(latestEvents);
+  renderCharts(latestEvents);
 }
+
+// Samo jedan listener za svaku Firebase putanju.
 
 onValue(ref(db, `games/${gameId}/teams`), (snap) => {
   globalTeams = snap.val() || {};
@@ -531,51 +782,75 @@ onValue(ref(db, `games/${gameId}/teams`), (snap) => {
 
 onValue(ref(db, `games/${gameId}/gameInfo`), (snap) => {
   const info = snap.val() || {};
+
   orderedTeams = [info.teamA, info.teamB];
   gameInfo = info;
+
   tryRenderAll();
 });
 
+onValue(ref(db, `games/${gameId}/events`), (snap) => {
+  latestEvents = snap.val() || {};
+
+  if (!gameInfo) return;
+
+  renderTimeline(latestEvents);
+  renderCharts(latestEvents);
+});
+
+// ==============================
+// STATISTIKA IGRAČA
+// ==============================
+
 function renderStats(teams) {
   const container = document.getElementById("statsContainer");
+
+  if (!container) return;
+
   container.innerHTML = "";
 
   const sortedTeamNames = orderedTeams.filter((t) => teams[t]);
+
+  const firstShotLabel = is3x3() ? "1P" : "2P";
+  const secondShotLabel = is3x3() ? "2P" : "3P";
 
   for (const teamName of sortedTeamNames) {
     const team = teams[teamName];
     const players = team.players || {};
 
-    const playersArray = Object.values(players).sort(
-      (a, b) => (a.number || 0) - (b.number || 0),
-    );
+    const playersArray = Object.entries(players)
+      .map(([number, player]) => ({
+        ...player,
+        number: player.number ?? number,
+      }))
+      .sort((a, b) => num(a.number) - num(b.number));
 
     const div = document.createElement("div");
     div.className = "teamStats";
 
-    // =====================================
-    // TABELA
-    // =====================================
-
     const table = document.createElement("table");
     table.className = "stats-table";
+
+    // ==============================
+    // ŠIRINE KOLONA
+    // ==============================
 
     const colgroup = document.createElement("colgroup");
 
     const columnWidths = [
-      "3.8%", // #
-      "26.5%", // Igrač
-      "5%", // EFF
-      "7.8%", // FG
-      "7.8%", // 2P
-      "7.8%", // 3P
-      "7.8%", // FT
-      "9.2%", // REB O/D
-      "5.2%", // AST
-      "4.2%", // TO
-      "5%", // STL
-      "5%", // BLK
-      "4.9%", // PTS
+      "3.8%",
+      "26.5%",
+      "5%",
+      "7.8%",
+      "7.8%",
+      "7.8%",
+      "7.8%",
+      "9.2%",
+      "5.2%",
+      "4.2%",
+      "5%",
+      "5%",
+      "4.9%",
     ];
 
     columnWidths.forEach((width) => {
@@ -586,6 +861,10 @@ function renderStats(teams) {
 
     table.appendChild(colgroup);
 
+    // ==============================
+    // HEADER TABELE
+    // ==============================
+
     const thead = document.createElement("thead");
     const headerRow = document.createElement("tr");
 
@@ -594,8 +873,8 @@ function renderStats(teams) {
       "Igrač",
       "EFF",
       "FG",
-      "2P",
-      "3P",
+      firstShotLabel,
+      secondShotLabel,
       "FT",
       "REB O/D",
       "AST",
@@ -620,72 +899,15 @@ function renderStats(teams) {
 
     const tbody = document.createElement("tbody");
 
-    // =====================================
+    // ==============================
     // UKUPNA STATISTIKA EKIPE
-    // =====================================
+    // ==============================
 
-    const teamTotal = playersArray.reduce(
-      (total, player) => {
-        const s = player.stats || {};
-
-        const fields = [
-          "fg_made",
-          "fg_attempts",
-          "two_made",
-          "two_attempts",
-          "three_made",
-          "three_attempts",
-          "ft_made",
-          "ft_attempts",
-          "rebounds_off",
-          "rebounds_def",
-          "assists",
-          "turnovers",
-          "steals",
-          "blocks",
-          "points",
-        ];
-
-        fields.forEach((field) => {
-          total[field] += Number(s[field] || 0);
-        });
-
-        return total;
-      },
-      {
-        fg_made: 0,
-        fg_attempts: 0,
-        two_made: 0,
-        two_attempts: 0,
-        three_made: 0,
-        three_attempts: 0,
-        ft_made: 0,
-        ft_attempts: 0,
-        rebounds_off: 0,
-        rebounds_def: 0,
-        assists: 0,
-        turnovers: 0,
-        steals: 0,
-        blocks: 0,
-        points: 0,
-      },
-    );
-
-    // PROCENTI ŠUTA
-    function teamPercentage(made, attempts) {
-      if (!attempts) return "0%";
-
-      return ((made / attempts) * 100).toFixed(1) + "%";
-    }
-
-    // =====================================
-    // PRVI RED - TIMSKA STATISTIKA
-    // =====================================
+    const teamTotal = getTeamTotals(team);
 
     const teamRow = document.createElement("tr");
     teamRow.className = "team-total-row";
 
-    // LOGO I NAZIV EKIPE
     const teamCell = document.createElement("td");
     teamCell.colSpan = 2;
     teamCell.className = "team-total-name";
@@ -694,20 +916,23 @@ function renderStats(teams) {
     teamWrapper.className = "team-total-wrapper";
 
     const teamLogo = document.createElement("img");
-    teamLogo.src = "team_logo/" + (team.logo || "default.png");
+
+    teamLogo.src = `team_logo/${getTeamLogo(teamName)}`;
     teamLogo.className = "team-total-logo";
 
     teamLogo.onerror = function () {
+      this.onerror = null;
       this.src = "team_logo/default.png";
     };
 
     teamLogo.style.cursor = "pointer";
+
     teamLogo.onclick = () => {
-      window.location.href = `teamProfile.html?id=${teamName}`;
+      window.location.href = `teamProfile.html?id=${encodeURIComponent(teamName)}`;
     };
 
     const teamNameSpan = document.createElement("span");
-    teamNameSpan.textContent = teamName;
+    teamNameSpan.textContent = getTeamName(teamName);
 
     teamWrapper.appendChild(teamLogo);
     teamWrapper.appendChild(teamNameSpan);
@@ -715,85 +940,53 @@ function renderStats(teams) {
     teamCell.appendChild(teamWrapper);
     teamRow.appendChild(teamCell);
 
-    // POMOĆNA FUNKCIJA ZA ĆELIJE
     function addTeamCell(value) {
       const td = document.createElement("td");
       td.textContent = value;
       teamRow.appendChild(td);
     }
 
-    // EFF
+    function shootingText(made, attempts) {
+      return `${made}/${attempts} ${percentage(made, attempts)}`;
+    }
+
     addTeamCell("-");
 
-    // FG
-    addTeamCell(
-      `${teamTotal.fg_made}/${teamTotal.fg_attempts}\n${teamPercentage(
-        teamTotal.fg_made,
-        teamTotal.fg_attempts,
-      )}`,
-    );
+    addTeamCell(shootingText(teamTotal.fg_made, teamTotal.fg_attempts));
 
-    // 2P
-    addTeamCell(
-      `${teamTotal.two_made}/${teamTotal.two_attempts}\n${teamPercentage(
-        teamTotal.two_made,
-        teamTotal.two_attempts,
-      )}`,
-    );
+    addTeamCell(shootingText(teamTotal.two_made, teamTotal.two_attempts));
 
-    // 3P
-    addTeamCell(
-      `${teamTotal.three_made}/${teamTotal.three_attempts}\n${teamPercentage(
-        teamTotal.three_made,
-        teamTotal.three_attempts,
-      )}`,
-    );
+    addTeamCell(shootingText(teamTotal.three_made, teamTotal.three_attempts));
 
-    // FT
-    addTeamCell(
-      `${teamTotal.ft_made}/${teamTotal.ft_attempts}\n${teamPercentage(
-        teamTotal.ft_made,
-        teamTotal.ft_attempts,
-      )}`,
-    );
+    addTeamCell(shootingText(teamTotal.ft_made, teamTotal.ft_attempts));
 
-    // REB O/D
     const totalRebounds = teamTotal.rebounds_off + teamTotal.rebounds_def;
 
     addTeamCell(
       `${totalRebounds}\n${teamTotal.rebounds_off} / ${teamTotal.rebounds_def}`,
     );
 
-    // AST
     addTeamCell(teamTotal.assists);
-
-    // TO
     addTeamCell(teamTotal.turnovers);
-
-    // STL
     addTeamCell(teamTotal.steals);
-
-    // BLK
     addTeamCell(teamTotal.blocks);
-
-    // PTS
     addTeamCell(teamTotal.points);
 
-    // UBACUJEMO TIMSKU STATISTIKU PRE IGRAČA
     tbody.appendChild(teamRow);
 
-    // =====================================
-    // POSTOJEĆI PRIKAZ IGRAČA
-    // =====================================
+    // ==============================
+    // PRIKAZ IGRAČA
+    // ==============================
 
     for (const p of playersArray) {
-      const s = p.stats || {};
+      const s = getPlayerStats(p);
 
       const row = document.createElement("tr");
 
       const tdNumber = document.createElement("td");
       tdNumber.className = "number-cell";
       tdNumber.textContent = p.number ?? "-";
+
       row.appendChild(tdNumber);
 
       const tdName = document.createElement("td");
@@ -804,110 +997,69 @@ function renderStats(teams) {
       playerWrapper.style.cursor = "pointer";
 
       playerWrapper.onclick = () => {
-        window.location.href = `playerProfile.html?id=${p.playerId}`;
+        window.location.href = `playerProfile.html?id=${encodeURIComponent(p.playerId ?? "")}`;
       };
 
       const playerImg = document.createElement("img");
-      playerImg.src = `team_logo/${p.photo || "default_player.png"}`;
-      playerImg.alt = p.name;
+
+      playerImg.src = getPlayerPhoto(p);
+      playerImg.alt = p.name || "Igrač";
       playerImg.className = "player-img";
+
       playerImg.onerror = function () {
+        this.onerror = null;
         this.src = "team_logo/default_player.png";
       };
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "player-name";
-      const fullName = p.name.trim();
+
+      const fullName = String(p.name || "").trim();
       const nameParts = fullName.split(/\s+/);
+
       let shortName = fullName;
+
       if (nameParts.length >= 2) {
         const firstName = nameParts[0];
         const surname = nameParts.slice(1).join(" ");
+
         shortName = `${surname} ${firstName.charAt(0).toUpperCase()}.`;
       }
 
       nameSpan.textContent = fullName;
       nameSpan.dataset.shortName = shortName;
       nameSpan.dataset.fullName = fullName;
+
       playerWrapper.appendChild(playerImg);
       playerWrapper.appendChild(nameSpan);
       tdName.appendChild(playerWrapper);
       row.appendChild(tdName);
 
-      const eff =
-        (s.points || 0) +
-        (s.rebounds_off || 0) +
-        (s.rebounds_def || 0) +
-        (s.assists || 0) +
-        (s.steals || 0) +
-        (s.blocks || 0) -
-        (s.turnovers || 0) -
-        ((s.fg_attempts || 0) -
-          (s.fg_made || 0) +
-          (s.ft_attempts || 0) -
-          (s.ft_made || 0));
+      function addCell(value) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        row.appendChild(td);
+      }
 
-      const fgPct = s.fg_attempts
-        ? Math.round((s.fg_made / s.fg_attempts) * 100) + "%"
-        : "0%";
+      addCell(calculateEFF(s));
 
-      const twoPct = s.two_attempts
-        ? Math.round((s.two_made / s.two_attempts) * 100) + "%"
-        : "0%";
+      addCell(shootingText(s.fg_made, s.fg_attempts));
 
-      const threePct = s.three_attempts
-        ? Math.round((s.three_made / s.three_attempts) * 100) + "%"
-        : "0%";
+      addCell(shootingText(s.two_made, s.two_attempts));
 
-      const ftPct = s.ft_attempts
-        ? Math.round((s.ft_made / s.ft_attempts) * 100) + "%"
-        : "0%";
+      addCell(shootingText(s.three_made, s.three_attempts));
 
-      const tdEff = document.createElement("td");
-      tdEff.textContent = eff;
-      row.appendChild(tdEff);
+      addCell(shootingText(s.ft_made, s.ft_attempts));
 
-      const tdFG = document.createElement("td");
-      tdFG.textContent = `${s.fg_made || 0}/${s.fg_attempts || 0} ${fgPct}`;
-      row.appendChild(tdFG);
+      addCell(
+        `${s.rebounds_off + s.rebounds_def}\n${s.rebounds_off} / ${s.rebounds_def}`,
+      );
 
-      const tdTwo = document.createElement("td");
-      tdTwo.textContent = `${s.two_made || 0}/${s.two_attempts || 0} ${twoPct}`;
-      row.appendChild(tdTwo);
-
-      const tdThree = document.createElement("td");
-      tdThree.textContent = `${s.three_made || 0}/${s.three_attempts || 0} ${threePct}`;
-      row.appendChild(tdThree);
-
-      const tdFT = document.createElement("td");
-      tdFT.textContent = `${s.ft_made || 0}/${s.ft_attempts || 0} ${ftPct}`;
-      row.appendChild(tdFT);
-
-      const tdReb = document.createElement("td");
-      tdReb.textContent = `${(s.rebounds_off || 0) + (s.rebounds_def || 0)}\n${
-        s.rebounds_off || 0
-      } / ${s.rebounds_def || 0}`;
-      row.appendChild(tdReb);
-
-      const tdAST = document.createElement("td");
-      tdAST.textContent = s.assists || 0;
-      row.appendChild(tdAST);
-
-      const tdTO = document.createElement("td");
-      tdTO.textContent = s.turnovers || 0;
-      row.appendChild(tdTO);
-
-      const tdSTL = document.createElement("td");
-      tdSTL.textContent = s.steals || 0;
-      row.appendChild(tdSTL);
-
-      const tdBLK = document.createElement("td");
-      tdBLK.textContent = s.blocks || 0;
-      row.appendChild(tdBLK);
-
-      const tdPTS = document.createElement("td");
-      tdPTS.textContent = s.points || 0;
-      row.appendChild(tdPTS);
+      addCell(s.assists);
+      addCell(s.turnovers);
+      addCell(s.steals);
+      addCell(s.blocks);
+      addCell(s.points);
 
       tbody.appendChild(row);
     }
@@ -918,133 +1070,218 @@ function renderStats(teams) {
   }
 }
 
-/* ------------------ Game TimeLine ------------------ */
+// ==============================
+// UKUPNA STATISTIKA EKIPE
+// ==============================
 
-onValue(ref(db, `games/${gameId}/events`), (snap) => {
-  latestEvents = snap.val() || {};
+function getTeamTotals(team) {
+  const fields = [
+    "fg_made",
+    "fg_attempts",
+    "two_made",
+    "two_attempts",
+    "three_made",
+    "three_attempts",
+    "ft_made",
+    "ft_attempts",
+    "rebounds_off",
+    "rebounds_def",
+    "assists",
+    "turnovers",
+    "steals",
+    "blocks",
+    "points",
+  ];
 
-  renderTimeline(latestEvents);
+  const totals = {};
 
-  renderCharts(latestEvents);
-});
+  fields.forEach((field) => {
+    totals[field] = 0;
+  });
+
+  const players = Object.values(team?.players || {});
+
+  players.forEach((player) => {
+    const s = getPlayerStats(player);
+
+    fields.forEach((field) => {
+      totals[field] += num(s[field]);
+    });
+  });
+
+  // Ako postoje posebno sačuvani team_stats,
+  // koristimo ih za polja koja postoje u bazi.
+  const saved = team?.team_stats || {};
+
+  fields.forEach((field) => {
+    if (saved[field] != null) {
+      totals[field] = num(saved[field]);
+    }
+  });
+
+  if (is3x3()) {
+    if (saved.one_made != null) {
+      totals.two_made = num(saved.one_made);
+    }
+
+    if (saved.one_attempts != null) {
+      totals.two_attempts = num(saved.one_attempts);
+    }
+
+    if (saved.two_point_made != null) {
+      totals.three_made = num(saved.two_point_made);
+    }
+
+    if (saved.two_point_attempts != null) {
+      totals.three_attempts = num(saved.two_point_attempts);
+    }
+  }
+
+  return totals;
+}
+
+// ==============================
+// GAME TIMELINE
+// ==============================
 
 function renderTimeline(events) {
   const container = document.getElementById("timelineContainer");
+
+  if (!container) return;
+
   container.innerHTML = "";
 
-  const sortedEvents = Object.values(events).sort(
-    (a, b) => a.timestamp - b.timestamp,
-  );
-
-  function getTeamByPlayer(playerName) {
-    for (const teamName in globalTeams) {
-      const players = globalTeams[teamName].players || {};
-      for (const num in players) {
-        if (players[num].name === playerName) {
-          return teamName;
-        }
-      }
-    }
-    return null;
-  }
+  const sortedEvents = getSortedEvents(events);
+  const pointsMap = getPointsMap();
 
   let scoreA = 0;
   let scoreB = 0;
 
+  const firstValue = is3x3Game() ? 1 : 2;
+  const secondValue = is3x3Game() ? 2 : 3;
+
   sortedEvents.forEach((ev) => {
-    const date = new Date(ev.timestamp);
+    const date = new Date(num(ev.timestamp));
+
     const minutes = String(date.getMinutes()).padStart(2, "0");
     const seconds = String(date.getSeconds()).padStart(2, "0");
+
     const time = `${minutes}:${seconds}`;
 
     let text = "";
-    let points = 0;
+
+    const points = pointsMap[ev.type] || 0;
 
     switch (ev.type) {
-      case "points_2":
-        text = "pogađa šut za dva poena";
-        points = 2;
-        break;
-      case "miss_2":
-        text = "promašuje šut za dva poena";
-        break;
-      case "points_3":
-        text = "pogađa šut za tri poena";
-        points = 3;
-        break;
-      case "miss_3":
-        text = "promašuje šut za tri poena";
-        break;
       case "points_1":
-        points = 1;
         text = "pogađa šut za jedan poen";
         break;
+
+      case "points_2":
+        text = `pogađa šut za ${firstValue} poena`;
+        break;
+
+      case "points_3":
+        text = `pogađa šut za ${secondValue} poena`;
+        break;
+
       case "miss_1":
         text = "promašuje šut za jedan poen";
         break;
+
+      case "miss_2":
+        text = `promašuje šut za ${firstValue} poena`;
+        break;
+
+      case "miss_3":
+        text = `promašuje šut za ${secondValue} poena`;
+        break;
+
       case "assists":
         text = "Asistira";
         break;
+
       case "rebounds_def":
         text = "Skok u odbrani";
         break;
+
       case "rebounds_off":
         text = "Skok u napadu";
         break;
+
       case "steals":
         text = "osvaja loptu";
         break;
+
       case "turnovers":
         text = "gubi loptu";
         break;
+
       case "blocks":
         text = "Blokada";
         break;
+
       default:
-        text = ev.type;
+        text = ev.type || "";
     }
-    const teamName = ev.team || getTeamByPlayer(ev.playerName);
+
+    const teamName = getEventTeam(ev);
+
     const alignmentClass =
       teamName === orderedTeams[1] ? "event-right" : "event-left";
-    const logo = globalTeams[teamName]?.logo || "default.png";
-    const players = globalTeams[teamName]?.players || {};
-    const playerData = Object.values(players).find(
-      (p) => p.name === ev.playerName,
-    );
-    const playerImage = playerData?.photo
-      ? `team_logo/${playerData.photo}`
-      : `team_logo/default-player.png`;
+
+    const logo = getTeamLogo(teamName);
+    const playerData = getEventPlayer(ev, teamName);
+
+    const playerImage = getPlayerPhoto(playerData);
 
     let bubbleScore = null;
 
-    if (points > 0) {
-      if (teamName === orderedTeams[0]) scoreA += points;
-      else scoreB += points;
+    if (points > 0 && teamName) {
+      if (teamName === orderedTeams[0]) {
+        scoreA += points;
+      } else if (teamName === orderedTeams[1]) {
+        scoreB += points;
+      }
 
       bubbleScore = `${scoreA} - ${scoreB}`;
     }
 
     if (bubbleScore) {
       const scoreBubble = document.createElement("div");
+
       scoreBubble.className = "timeline-score";
       scoreBubble.textContent = bubbleScore;
+
       container.appendChild(scoreBubble);
     }
 
     const div = document.createElement("div");
     div.className = `event-card ${alignmentClass}`;
+
     div.innerHTML = `
-      <img src="team_logo/${logo}" class="event-logo">
+      <img
+        src="team_logo/${escapeHtml(logo)}"
+        class="event-logo"
+        onerror="this.onerror=null;this.src='team_logo/default.png';"
+      >
 
       <img
-        src="${playerImage}"
+        src="${escapeHtml(playerImage)}"
         class="event-player-image"
-        onerror="this.onerror=null; this.src='team_logo/default_player.png'"
+        onerror="this.onerror=null;this.src='team_logo/default_player.png';"
       >
 
       <div class="event-text">
-        <div class="event-player">${ev.playerName}</div>
-        <div class="event-type">${text}</div>
+
+        <div class="event-player">
+          ${escapeHtml(ev.playerName || playerData?.name || "")}
+        </div>
+
+        <div class="event-type">
+          ${escapeHtml(text)}
+        </div>
+
       </div>
     `;
 
@@ -1052,9 +1289,9 @@ function renderTimeline(events) {
   });
 }
 
-/* ==============================
-   GAME CHARTS
-============================== */
+// ==============================
+// GAME CHARTS
+// ==============================
 
 function renderCharts(events) {
   if (typeof Chart === "undefined") {
@@ -1062,18 +1299,13 @@ function renderCharts(events) {
     return;
   }
 
-  console.log("Grafikoni se kreiraju...");
-  console.log("Ekipe:", orderedTeams);
-  console.log("Događaji:", events);
-
   const teamA = orderedTeams[0];
   const teamB = orderedTeams[1];
 
   if (!teamA || !teamB) return;
 
-  const sortedEvents = Object.values(events || {}).sort(
-    (a, b) => Number(a.timestamp || 0) - Number(b.timestamp || 0),
-  );
+  const sortedEvents = getSortedEvents(events);
+  const pointsMap = getPointsMap();
 
   let scoreA = 0;
   let scoreB = 0;
@@ -1083,43 +1315,7 @@ function renderCharts(events) {
   const scoresB = [0];
   const leadData = [0];
 
-  // ==============================
-  // BOJE
-  // ==============================
-
-  const TEAM_A_COLOR = "#303030";
-  const TEAM_B_COLOR = "#a8e52d";
-  const TIE_COLOR = "#94A3B8";
-
   const isMobile = window.innerWidth <= 480;
-
-  // ==============================
-  // PRONALAZAK EKIPE PREKO IGRAČA
-  // ==============================
-
-  function getEventTeam(ev) {
-    if (ev.team === teamA || ev.team === teamB) {
-      return ev.team;
-    }
-
-    for (const teamName of orderedTeams) {
-      const players = globalTeams[teamName]?.players || {};
-
-      const found = Object.values(players).some(
-        (p) => p.name === ev.playerName,
-      );
-
-      if (found) return teamName;
-    }
-
-    return null;
-  }
-
-  const pointsMap = {
-    points_1: 1,
-    points_2: 2,
-    points_3: 3,
-  };
 
   // ==============================
   // NAJDUŽI NIZ POENA
@@ -1145,6 +1341,7 @@ function renderCharts(events) {
       endScoreA: 0,
       endScoreB: 0,
     },
+
     B: {
       points: 0,
       start: 0,
@@ -1157,7 +1354,9 @@ function renderCharts(events) {
   };
 
   function finishScoringRun() {
-    if (!currentRunTeam || currentRunPoints === 0) return;
+    if (!currentRunTeam || currentRunPoints === 0) {
+      return;
+    }
 
     const run = longestRuns[currentRunTeam];
 
@@ -1186,11 +1385,8 @@ function renderCharts(events) {
 
       let scoringTeam = null;
 
-      if (team === teamA) {
-        scoringTeam = "A";
-      } else if (team === teamB) {
-        scoringTeam = "B";
-      }
+      if (team === teamA) scoringTeam = "A";
+      if (team === teamB) scoringTeam = "B";
 
       if (scoringTeam) {
         if (currentRunTeam !== scoringTeam) {
@@ -1199,7 +1395,7 @@ function renderCharts(events) {
           currentRunTeam = scoringTeam;
           currentRunPoints = 0;
 
-          currentRunStart = index + 1;
+          currentRunStart = index;
           currentRunEnd = index + 1;
 
           currentRunStartScoreA = scoreA;
@@ -1221,10 +1417,8 @@ function renderCharts(events) {
     }
 
     labels.push("");
-
     scoresA.push(scoreA);
     scoresB.push(scoreB);
-
     leadData.push(scoreA - scoreB);
   });
 
@@ -1275,199 +1469,212 @@ function renderCharts(events) {
   scoreChart?.destroy();
   leadChart?.destroy();
 
+  scoreChart = null;
+  leadChart = null;
+
+  const scoreCanvas = document.getElementById("scoreChart");
+  const leadCanvas = document.getElementById("leadChart");
+
   // ==============================
   // 1. KRETANJE REZULTATA
   // ==============================
 
-  const scoreCanvas = document.getElementById("scoreChart");
+  if (scoreCanvas) {
+    scoreChart = new Chart(scoreCanvas, {
+      type: "line",
 
-  if (!scoreCanvas) return;
+      data: {
+        labels,
 
-  scoreChart = new Chart(scoreCanvas, {
-    type: "line",
+        datasets: [
+          {
+            label: getTeamName(teamA),
+            data: scoresA,
 
-    data: {
-      labels,
+            backgroundColor: TEAM_A_COLOR,
+            borderColor: TEAM_A_COLOR,
+            borderWidth: 2.5,
 
-      datasets: [
-        {
-          label: teamA,
-          data: scoresA,
-          backgroundColor: TEAM_A_COLOR,
-          borderColor: TEAM_A_COLOR,
-          borderWidth: 2.5,
-          stepped: "after",
-          borderCapStyle: "round",
-          borderJoinStyle: "round",
-          pointRadius: 2,
-          pointHoverRadius: 5,
-          pointHitRadius: 10,
-          pointBorderWidth: 0,
+            stepped: "after",
+            borderCapStyle: "round",
+            borderJoinStyle: "round",
 
-          pointBackgroundColor: scoresA.map((value, index) =>
-            scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_A_COLOR,
-          ),
+            pointRadius: 2,
+            pointHoverRadius: 5,
+            pointHitRadius: 10,
+            pointBorderWidth: 0,
 
-          pointBorderColor: scoresA.map((value, index) =>
-            scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_A_COLOR,
-          ),
+            pointBackgroundColor: scoresA.map((value, index) =>
+              scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_A_COLOR,
+            ),
 
-          fill: false,
-        },
-        {
-          label: teamB,
-          data: scoresB,
-          backgroundColor: TEAM_B_COLOR,
-          borderColor: TEAM_B_COLOR,
-          borderWidth: 2.5,
-          stepped: "after",
-          borderCapStyle: "round",
-          borderJoinStyle: "round",
-          pointRadius: 2,
-          pointHoverRadius: 5,
-          pointHitRadius: 10,
-          pointBorderWidth: 0,
+            pointBorderColor: scoresA.map((value, index) =>
+              scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_A_COLOR,
+            ),
 
-          pointBackgroundColor: scoresB.map((value, index) =>
-            scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_B_COLOR,
-          ),
+            fill: false,
+          },
 
-          pointBorderColor: scoresB.map((value, index) =>
-            scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_B_COLOR,
-          ),
+          {
+            label: getTeamName(teamB),
+            data: scoresB,
 
-          fill: false,
-        },
-      ],
-    },
+            backgroundColor: TEAM_B_COLOR,
+            borderColor: TEAM_B_COLOR,
+            borderWidth: 2.5,
 
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
+            stepped: "after",
+            borderCapStyle: "round",
+            borderJoinStyle: "round",
 
-      interaction: {
-        mode: "index",
-        intersect: false,
+            pointRadius: 2,
+            pointHoverRadius: 5,
+            pointHitRadius: 10,
+            pointBorderWidth: 0,
+
+            pointBackgroundColor: scoresB.map((value, index) =>
+              scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_B_COLOR,
+            ),
+
+            pointBorderColor: scoresB.map((value, index) =>
+              scoresA[index] === scoresB[index] ? TIE_COLOR : TEAM_B_COLOR,
+            ),
+
+            fill: false,
+          },
+        ],
       },
 
-      animation: {
-        duration: 500,
-      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
 
-      plugins: {
-        legend: {
-          display: true,
-          position: isMobile ? "bottom" : "top",
-
-          labels: {
-            usePointStyle: true,
-            pointStyle: "rect",
-            boxWidth: 11,
-            boxHeight: 11,
-            padding: isMobile ? 12 : 20,
-
-            font: {
-              size: isMobile ? 11 : 13,
-              weight: "bold",
-            },
-
-            generateLabels: () => [
-              {
-                text: teamA,
-                fillStyle: TEAM_A_COLOR,
-                strokeStyle: TEAM_A_COLOR,
-                lineWidth: 0,
-                pointStyle: "circle",
-              },
-              {
-                text: teamB,
-                fillStyle: TEAM_B_COLOR,
-                strokeStyle: TEAM_B_COLOR,
-                lineWidth: 0,
-                pointStyle: "circle",
-              },
-              {
-                text: "Nerešeno",
-                fillStyle: TIE_COLOR,
-                strokeStyle: TIE_COLOR,
-                lineWidth: 0,
-                pointStyle: "circle",
-              },
-            ],
-          },
+        interaction: {
+          mode: "index",
+          intersect: false,
         },
 
-        tooltip: {
-          backgroundColor: "#172b43",
-          titleColor: "#ffffff",
-          bodyColor: "#ffffff",
-          padding: 12,
-          displayColors: true,
-
-          callbacks: {
-            title: () => "Rezultat utakmice",
-
-            label: (context) =>
-              `${context.dataset.label}: ${context.parsed.y} poena`,
-
-            labelColor: (context) => {
-              const teamColor =
-                context.datasetIndex === 0 ? TEAM_A_COLOR : TEAM_B_COLOR;
-
-              return {
-                backgroundColor: teamColor,
-                borderColor: teamColor,
-                borderWidth: 0,
-                borderRadius: 2,
-              };
-            },
-          },
-        },
-      },
-
-      scales: {
-        x: {
-          ticks: {
-            display: false,
-          },
-          grid: {
-            display: false,
-          },
-          border: {
-            display: false,
-          },
+        animation: {
+          duration: 500,
         },
 
-        y: {
-          beginAtZero: true,
-          suggestedMax: 100,
-
-          title: {
+        plugins: {
+          legend: {
             display: true,
-            text: "Poeni",
+            position: isMobile ? "bottom" : "top",
+
+            labels: {
+              usePointStyle: true,
+              pointStyle: "rect",
+              boxWidth: 11,
+              boxHeight: 11,
+              padding: isMobile ? 12 : 20,
+
+              font: {
+                size: isMobile ? 11 : 13,
+                weight: "bold",
+              },
+
+              generateLabels: () => [
+                {
+                  text: getTeamName(teamA),
+                  fillStyle: TEAM_A_COLOR,
+                  strokeStyle: TEAM_A_COLOR,
+                  lineWidth: 0,
+                  pointStyle: "circle",
+                },
+                {
+                  text: getTeamName(teamB),
+                  fillStyle: TEAM_B_COLOR,
+                  strokeStyle: TEAM_B_COLOR,
+                  lineWidth: 0,
+                  pointStyle: "circle",
+                },
+                {
+                  text: "Nerešeno",
+                  fillStyle: TIE_COLOR,
+                  strokeStyle: TIE_COLOR,
+                  lineWidth: 0,
+                  pointStyle: "circle",
+                },
+              ],
+            },
           },
 
-          ticks: {
-            stepSize: 10,
-            precision: 0,
+          tooltip: {
+            backgroundColor: "#172b43",
+            titleColor: "#ffffff",
+            bodyColor: "#ffffff",
+            padding: 12,
+            displayColors: true,
+
+            callbacks: {
+              title: () => "Rezultat utakmice",
+
+              label: (context) =>
+                `${context.dataset.label}: ${context.parsed.y} poena`,
+
+              labelColor: (context) => {
+                const teamColor =
+                  context.datasetIndex === 0 ? TEAM_A_COLOR : TEAM_B_COLOR;
+
+                return {
+                  backgroundColor: teamColor,
+                  borderColor: teamColor,
+                  borderWidth: 0,
+                  borderRadius: 2,
+                };
+              },
+            },
+          },
+        },
+
+        scales: {
+          x: {
+            ticks: {
+              display: false,
+            },
+
+            grid: {
+              display: false,
+            },
+
+            border: {
+              display: false,
+            },
           },
 
-          grid: {
-            color: "#e5e7eb",
-            lineWidth: 1,
-            drawTicks: false,
-          },
+          y: {
+            beginAtZero: true,
+            suggestedMax: is3x3Game() ? 21 : 100,
 
-          border: {
-            display: false,
+            title: {
+              display: true,
+              text: "Poeni",
+            },
+
+            ticks: {
+              stepSize: is3x3Game() ? 2 : 10,
+              precision: 0,
+            },
+
+            grid: {
+              color: "#e5e7eb",
+              lineWidth: 1,
+              drawTicks: false,
+            },
+
+            border: {
+              display: false,
+            },
           },
         },
       },
-    },
-  });
+    });
+  }
 
   // ==============================
-  // 2. OZNAKE NA GRAFIKONU PREDNOSTI
+  // 2. OZNAKE GRAFIKONA PREDNOSTI
   // ==============================
 
   const leadHighlightsPlugin = {
@@ -1512,10 +1719,6 @@ function renderCharts(events) {
       });
     },
 
-    // ==============================
-    // KAPLJICE I BROJEVI NIZOVA
-    // ==============================
-
     afterDatasetsDraw(chart) {
       const { ctx, scales, chartArea } = chart;
 
@@ -1551,12 +1754,13 @@ function renderCharts(events) {
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = color === TEAM_B_COLOR ? "#172b43" : "#ffffff";
+
         ctx.font = "bold 12px Arial";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(text, x, centerY);
 
+        ctx.fillText(text, x, centerY);
         ctx.restore();
       }
 
@@ -1565,7 +1769,6 @@ function renderCharts(events) {
 
         const startX = scales.x.getPixelForValue(run.start);
         const endX = scales.x.getPixelForValue(run.end);
-
         const centerX = (startX + endX) / 2;
 
         ctx.save();
@@ -1614,39 +1817,52 @@ function renderCharts(events) {
         {
           color: TEAM_A_COLOR,
           title: `Najveća prednost: +${maxLeadA.value}`,
+
           score: maxLeadA.value > 0 ? [maxLeadA.scoreA, maxLeadA.scoreB] : null,
+
           fallback: "Nije ostvarena prednost",
         },
+
         {
           color: TEAM_B_COLOR,
           title: `Najveća prednost: +${maxLeadB.value}`,
+
           score: maxLeadB.value > 0 ? [maxLeadB.scoreA, maxLeadB.scoreB] : null,
+
           fallback: "Nije ostvarena prednost",
         },
+
         {
           color: TEAM_A_COLOR,
           title: `Najduži niz poena: ${longestRuns.A.points}`,
+
           scoreStart:
             longestRuns.A.points > 0
               ? [longestRuns.A.startScoreA, longestRuns.A.startScoreB]
               : null,
+
           scoreEnd:
             longestRuns.A.points > 0
               ? [longestRuns.A.endScoreA, longestRuns.A.endScoreB]
               : null,
+
           fallback: "Nema niza",
         },
+
         {
           color: TEAM_B_COLOR,
           title: `Najduži niz poena: ${longestRuns.B.points}`,
+
           scoreStart:
             longestRuns.B.points > 0
               ? [longestRuns.B.startScoreA, longestRuns.B.startScoreB]
               : null,
+
           scoreEnd:
             longestRuns.B.points > 0
               ? [longestRuns.B.endScoreA, longestRuns.B.endScoreB]
               : null,
+
           fallback: "Nema niza",
         },
       ];
@@ -1656,14 +1872,13 @@ function renderCharts(events) {
       const columns = isMobile ? 1 : 2;
       const columnWidth = chartArea.width / columns;
       const rowHeight = isMobile ? 39 : 43;
-      const startY = chartArea.bottom + (isMobile ? 17 : 18);
+      const startY = chartArea.bottom + 18;
 
       const dotRadius = 3.5;
       const textOffset = 17;
       const MIDNIGHT_BLUE = "#172b43";
 
-      // Crtanje rezultata sa obojenim tačkama
-      function drawScore(scoreA, scoreB, x, y, maxWidth) {
+      function drawScore(scoreA, scoreB, x, y) {
         ctx.save();
 
         ctx.font = `700 ${isMobile ? 13 : 16}px Arial`;
@@ -1674,32 +1889,22 @@ function renderCharts(events) {
         const textWidth = ctx.measureText(scoreText).width;
 
         const dotGap = 6;
-        const totalWidth =
-          dotRadius * 2 + dotGap + textWidth + dotGap + dotRadius * 2;
 
-        let startX = x;
-
-        if (totalWidth > maxWidth) {
-          startX = x;
-        }
-
-        // Prva tačka – prva ekipa
         ctx.beginPath();
-        ctx.arc(startX + dotRadius, y, dotRadius, 0, Math.PI * 2);
+        ctx.arc(x + dotRadius, y, dotRadius, 0, Math.PI * 2);
         ctx.fillStyle = TEAM_A_COLOR;
         ctx.fill();
 
-        // Rezultat
-        const textX = startX + dotRadius * 2 + dotGap;
+        const textX = x + dotRadius * 2 + dotGap;
 
         ctx.fillStyle = MIDNIGHT_BLUE;
         ctx.fillText(scoreText, textX, y);
 
-        // Druga tačka – druga ekipa
         const secondDotX = textX + textWidth + dotGap + dotRadius;
 
         ctx.beginPath();
         ctx.arc(secondDotX, y, dotRadius, 0, Math.PI * 2);
+
         ctx.fillStyle = TEAM_B_COLOR;
         ctx.fill();
 
@@ -1715,13 +1920,13 @@ function renderCharts(events) {
         const x = chartArea.left + column * columnWidth;
         const y = startY + row * rowHeight;
 
-        // Obojena tačka statistike
         ctx.beginPath();
+
         ctx.arc(x + dotRadius, y + 7, dotRadius, 0, Math.PI * 2);
+
         ctx.fillStyle = item.color;
         ctx.fill();
 
-        // Naslov statistike – midnight blue, bold
         ctx.fillStyle = MIDNIGHT_BLUE;
         ctx.font = `700 ${isMobile ? 13 : 16}px Arial`;
         ctx.textAlign = "left";
@@ -1736,23 +1941,15 @@ function renderCharts(events) {
 
         const detailX = x + textOffset;
         const detailY = y + 25;
-        const availableWidth = columnWidth - textOffset - 8;
 
         if (item.score) {
-          drawScore(
-            item.score[0],
-            item.score[1],
-            detailX,
-            detailY,
-            availableWidth,
-          );
+          drawScore(item.score[0], item.score[1], detailX, detailY);
         } else if (item.scoreStart && item.scoreEnd) {
           const firstWidth = drawScore(
             item.scoreStart[0],
             item.scoreStart[1],
             detailX,
             detailY,
-            availableWidth,
           );
 
           ctx.font = `700 ${isMobile ? 13 : 16}px Arial`;
@@ -1764,18 +1961,13 @@ function renderCharts(events) {
 
           ctx.fillText("→", arrowX, detailY);
 
-          drawScore(
-            item.scoreEnd[0],
-            item.scoreEnd[1],
-            arrowX + 15,
-            detailY,
-            availableWidth - firstWidth - 15,
-          );
+          drawScore(item.scoreEnd[0], item.scoreEnd[1], arrowX + 15, detailY);
         } else {
           ctx.fillStyle = MIDNIGHT_BLUE;
           ctx.font = `700 ${isMobile ? 13 : 16}px Arial`;
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
+
           ctx.fillText(item.fallback, detailX, detailY);
         }
       });
@@ -1787,8 +1979,6 @@ function renderCharts(events) {
   // ==============================
   // 3. PRAĆENJE PREDNOSTI
   // ==============================
-
-  const leadCanvas = document.getElementById("leadChart");
 
   if (!leadCanvas) return;
 
@@ -1807,6 +1997,7 @@ function renderCharts(events) {
 
           borderWidth: 2.5,
           borderColor: TIE_COLOR,
+
           pointRadius: 2,
           pointHoverRadius: 4,
           pointBorderWidth: 0,
@@ -1880,13 +2071,13 @@ function renderCharts(events) {
 
             generateLabels: () => [
               {
-                text: teamA,
+                text: getTeamName(teamA),
                 fillStyle: TEAM_A_COLOR,
                 strokeStyle: TEAM_A_COLOR,
                 pointStyle: "circle",
               },
               {
-                text: teamB,
+                text: getTeamName(teamB),
                 fillStyle: TEAM_B_COLOR,
                 strokeStyle: TEAM_B_COLOR,
                 pointStyle: "circle",
@@ -1914,11 +2105,11 @@ function renderCharts(events) {
               const value = context.parsed.y;
 
               if (value > 0) {
-                return `${teamA} vodi sa ${value} poena`;
+                return `${getTeamName(teamA)} vodi sa ${value} poena`;
               }
 
               if (value < 0) {
-                return `${teamB} vodi sa ${Math.abs(value)} poena`;
+                return `${getTeamName(teamB)} vodi sa ${Math.abs(value)} poena`;
               }
 
               return "Rezultat je nerešen";
@@ -1932,6 +2123,7 @@ function renderCharts(events) {
           ticks: {
             display: false,
           },
+
           grid: {
             display: false,
           },
@@ -1959,134 +2151,155 @@ function renderCharts(events) {
   });
 }
 
-/* ------------------ FULL TEAMS TOTALS ------------------ */
+// ==============================
+// FULL TEAMS TOTALS
+// ==============================
 
 function renderTotals(teams) {
   const container = document.getElementById("teamTotals");
+
+  if (!container) return;
+
   container.innerHTML = "";
 
-  if (!orderedTeams.length) return;
-
   const [A, B] = orderedTeams;
-  const tA = teams[A].team_stats || {};
-  const tB = teams[B].team_stats || {};
+
+  if (!A || !B || !teams[A] || !teams[B]) return;
+
+  const tA = getTeamTotals(teams[A]);
+  const tB = getTeamTotals(teams[B]);
+
+  const firstShotLabel = is3x3Game() ? "1 poen" : "2 poena";
+  const secondShotLabel = is3x3Game() ? "2 poena" : "3 poena";
 
   function pct(made, att) {
-    if (!att || att === 0) return 0;
-    return ((made / att) * 100).toFixed(1);
+    return percentageNumber(made, att);
   }
 
   function row(label, a, b, max) {
     const showPercent = label.includes("%");
 
-    const valA = Number(a ?? 0);
-    const valB = Number(b ?? 0);
+    const valA = num(a);
+    const valB = num(b);
 
     const MAX_BAR_WIDTH = 30;
-
     const maxVal = Math.max(valA, valB, 1);
 
     const widthA = (valA / maxVal) * MAX_BAR_WIDTH;
     const widthB = (valB / maxVal) * MAX_BAR_WIDTH;
 
     const classA = valA >= valB ? "bar-primary" : "bar-secondary";
+
     const classB = valB > valA ? "bar-primary" : "bar-secondary";
 
     return `
-          <div class="stat-row">
+      <div class="stat-row">
 
-            <div style="width:60px">
-              ${valA}${showPercent ? "%" : ""}
-            </div>
+        <div style="width:60px">
+          ${valA}${showPercent ? "%" : ""}
+        </div>
 
-            <div class="bar-container">
-              <div class="${classA}" style="width:${widthA}%"></div>
-            </div>
+        <div class="bar-container">
+          <div
+            class="${classA}"
+            style="width:${widthA}%"
+          ></div>
+        </div>
 
-            <strong>${label}</strong>
+        <strong>${escapeHtml(label)}</strong>
 
-            <div class="bar-container">
-              <div class="${classB}" style="width:${widthB}%"></div>
-            </div>
+        <div class="bar-container">
+          <div
+            class="${classB}"
+            style="width:${widthB}%"
+          ></div>
+        </div>
 
-            <div style="width:60px;text-align:right">
-              ${valB}${showPercent ? "%" : ""}
-            </div>
+        <div style="width:60px;text-align:right">
+          ${valB}${showPercent ? "%" : ""}
+        </div>
 
-          </div>
-        `;
+      </div>
+    `;
   }
 
   container.innerHTML = `
-           ${row("Poeni", tA.points, tB.points, 150)}
+    ${row("Poeni", tA.points, tB.points, 150)}
 
-           ${row("Šut iz igre pokušaj", tA.fg_attempts, tB.fg_attempts, 120)}
-           ${row("Šut iz igre pogodak", tA.fg_made, tB.fg_made, 80)}
-           ${row(
-             "Šut iz igre %",
-             pct(tA.fg_made, tA.fg_attempts),
-             pct(tB.fg_made, tB.fg_attempts),
-             100,
-           )}
+    ${row("Šut iz igre pokušaj", tA.fg_attempts, tB.fg_attempts, 120)}
 
-           ${row("2 poena šut", tA.two_attempts, tB.two_attempts, 80)}
-           ${row("2 poena pogodak", tA.two_made, tB.two_made, 50)}
-           ${row(
-             "2 poena %",
-             pct(tA.two_made, tA.two_attempts),
-             pct(tB.two_made, tB.two_attempts),
-             100,
-           )}
+    ${row("Šut iz igre pogodak", tA.fg_made, tB.fg_made, 80)}
 
-           ${row("3 poena šut", tA.three_attempts, tB.three_attempts, 60)}
-           ${row("3 poena pogodak", tA.three_made, tB.three_made, 30)}
-           ${row(
-             "3 poena %",
-             pct(tA.three_made, tA.three_attempts),
-             pct(tB.three_made, tB.three_attempts),
-             100,
-           )}
+    ${row(
+      "Šut iz igre %",
+      pct(tA.fg_made, tA.fg_attempts),
+      pct(tB.fg_made, tB.fg_attempts),
+      100,
+    )}
 
-           ${row(
-             "Slobodna bacanja pokušaj",
-             tA.ft_attempts,
-             tB.ft_attempts,
-             50,
-           )}
-           ${row("Slobodna bacanja pogodak", tA.ft_made, tB.ft_made, 40)}
-           ${row(
-             "Slobodna bacanja %",
-             pct(tA.ft_made, tA.ft_attempts),
-             pct(tB.ft_made, tB.ft_attempts),
-             100,
-           )}
+    ${row(`${firstShotLabel} šut`, tA.two_attempts, tB.two_attempts, 80)}
 
-           ${row("Ofanzivni skok", tA.rebounds_off, tB.rebounds_off, 30)}
-           ${row("Defanzivni skok", tA.rebounds_def, tB.rebounds_def, 40)}
-         ${row(
-           "Skok",
-           tA.rebounds_off + tA.rebounds_def,
-           tB.rebounds_off + tB.rebounds_def,
-           70,
-         )}
+    ${row(`${firstShotLabel} pogodak`, tA.two_made, tB.two_made, 50)}
 
-           ${row("Asistencije", tA.assists, tB.assists, 40)}
-           ${row("Izgubljene lopte", tA.turnovers, tB.turnovers, 30)}
-           ${row("Ukradene lopte", tA.steals, tB.steals, 25)}
-           ${row("Blokade", tA.blocks, tB.blocks, 20)}
-        `;
+    ${row(
+      `${firstShotLabel} %`,
+      pct(tA.two_made, tA.two_attempts),
+      pct(tB.two_made, tB.two_attempts),
+      100,
+    )}
+
+    ${row(`${secondShotLabel} šut`, tA.three_attempts, tB.three_attempts, 60)}
+
+    ${row(`${secondShotLabel} pogodak`, tA.three_made, tB.three_made, 30)}
+
+    ${row(
+      `${secondShotLabel} %`,
+      pct(tA.three_made, tA.three_attempts),
+      pct(tB.three_made, tB.three_attempts),
+      100,
+    )}
+
+    ${row("Slobodna bacanja pokušaj", tA.ft_attempts, tB.ft_attempts, 50)}
+
+    ${row("Slobodna bacanja pogodak", tA.ft_made, tB.ft_made, 40)}
+
+    ${row(
+      "Slobodna bacanja %",
+      pct(tA.ft_made, tA.ft_attempts),
+      pct(tB.ft_made, tB.ft_attempts),
+      100,
+    )}
+
+    ${row("Ofanzivni skok", tA.rebounds_off, tB.rebounds_off, 30)}
+
+    ${row("Defanzivni skok", tA.rebounds_def, tB.rebounds_def, 40)}
+
+    ${row(
+      "Skok",
+      tA.rebounds_off + tA.rebounds_def,
+      tB.rebounds_off + tB.rebounds_def,
+      70,
+    )}
+
+    ${row("Asistencije", tA.assists, tB.assists, 40)}
+
+    ${row("Izgubljene lopte", tA.turnovers, tB.turnovers, 30)}
+
+    ${row("Ukradene lopte", tA.steals, tB.steals, 25)}
+
+    ${row("Blokade", tA.blocks, tB.blocks, 20)}
+  `;
 }
 
-// =====================================
+// ==============================
 // NAJBOLJI IGRAČI PO KATEGORIJAMA
-// =====================================
+// ==============================
 
 function renderCategoryLeaders(teams) {
   const container = document.getElementById("categoryLeaders");
 
   if (!container || !orderedTeams.length) return;
 
-  // Zaustavljanje prethodnih rotacija
   if (container._leaderRotationIntervals) {
     container._leaderRotationIntervals.forEach(clearInterval);
   }
@@ -2106,28 +2319,34 @@ function renderCategoryLeaders(teams) {
   const categories = [
     {
       label: "POENI",
-      getValue: (s) => Number(s.points || 0),
+      getValue: (s) => s.points,
     },
+
     {
       label: "SKOKOVI",
-      getValue: (s) =>
-        Number(s.rebounds_off || 0) + Number(s.rebounds_def || 0),
+      getValue: (s) => s.rebounds_off + s.rebounds_def,
     },
+
     {
       label: "ASISTENCIJE",
-      getValue: (s) => Number(s.assists || 0),
+      getValue: (s) => s.assists,
     },
+
     {
       label: "UKRADENE LOPTE",
-      getValue: (s) => Number(s.steals || 0),
+      getValue: (s) => s.steals,
     },
+
     {
       label: "BLOKADE",
-      getValue: (s) => Number(s.blocks || 0),
+      getValue: (s) => s.blocks,
     },
   ];
 
-  // Pronalaženje svih najboljih igrača u ekipi
+  // ==============================
+  // NAJBOLJI IGRAČI EKIPE
+  // ==============================
+
   function getBestPlayers(team, category) {
     const players = Object.entries(team.players || {});
 
@@ -2137,7 +2356,7 @@ function renderCategoryLeaders(teams) {
     let bestPlayers = [];
 
     players.forEach(([number, player]) => {
-      const stats = player.stats || {};
+      const stats = getPlayerStats(player);
       const value = category.getValue(stats);
 
       if (value > bestValue) {
@@ -2157,7 +2376,10 @@ function renderCategoryLeaders(teams) {
     return bestPlayers;
   }
 
-  // Prikaz igrača
+  // ==============================
+  // PRIKAZ IGRAČA
+  // ==============================
+
   function createLeaderPlayer(player) {
     if (!player) {
       return `
@@ -2166,7 +2388,6 @@ function renderCategoryLeaders(teams) {
           <img
             src="team_logo/default_player.png"
             class="leader-player-photo"
-            onerror="this.onerror=null;this.src='team_logo/default_player.png';"
             alt="Nepoznat igrač"
           >
 
@@ -2181,48 +2402,38 @@ function renderCategoryLeaders(teams) {
     return `
       <div
         class="leader-player"
-        onclick="window.location.href='playerProfile.html?id=${encodeURIComponent(player.playerId || "")}'"
+        onclick="window.location.href='playerProfile.html?id=${encodeURIComponent(player.playerId ?? "")}'"
       >
 
         <img
-          src="team_logo/${player.photo || "default_player.png"}"
+          src="${escapeHtml(getPlayerPhoto(player))}"
           class="leader-player-photo"
           onerror="this.onerror=null;this.src='team_logo/default_player.png';"
-          alt="${player.name || "Igrač"}"
+          alt="${escapeHtml(player.name || "Igrač")}"
         >
 
         <div class="leader-player-info">
+
           <span class="leader-player-name">
-            ${player.name || "Nepoznat igrač"}
+            ${escapeHtml(player.name || "Nepoznat igrač")}
           </span>
 
           <span class="leader-player-number">
-            #${player.number}
+            #${escapeHtml(player.number)}
           </span>
+
         </div>
 
       </div>
     `;
   }
 
-  // Određivanje logotipa ekipe
-  function getTeamLogo(team, teamName, logoFallback) {
-    const normalizedName = teamName.toLowerCase().replace(/[\s_-]/g, "");
+  // ==============================
+  // HEADER KATEGORIJA
+  // ==============================
 
-    if (normalizedName === "blacklions") {
-      return "Black_Lions.png";
-    }
-
-    if (normalizedName === "whitedragons") {
-      return "White_Dragons.png";
-    }
-
-    return team.logo || logoFallback || "default.png";
-  }
-
-  // Zaglavlje sa logotipima ekipa
-  function createTeamHeader(team, teamName, logoFallback) {
-    const logo = getTeamLogo(team, teamName, logoFallback);
+  function createTeamHeader(team, teamName) {
+    const logo = getTeamLogo(teamName);
 
     return `
       <div
@@ -2231,42 +2442,38 @@ function renderCategoryLeaders(teams) {
       >
 
         <img
-          src="team_logo/${logo}"
+          src="team_logo/${escapeHtml(logo)}"
           class="leader-team-logo"
           onerror="this.onerror=null;this.src='team_logo/default.png';"
-          alt="${teamName}"
+          alt="${escapeHtml(getTeamName(teamName))}"
         >
 
         <span class="leader-team-name">
-          ${teamName}
+          ${escapeHtml(getTeamName(teamName))}
         </span>
 
       </div>
     `;
   }
 
-  const logoA = teamA.logo || gameInfo?.teamA_logo;
-  const logoB = teamB.logo || gameInfo?.teamB_logo;
-
   let html = `
     <div class="category-leaders-card">
 
       <div class="category-leaders-header">
 
-        ${createTeamHeader(teamA, teamAName, logoA)}
+        ${createTeamHeader(teamA, teamAName)}
 
         <div class="category-leaders-title">
           NAJBOLJI IGRAČI
         </div>
 
-        ${createTeamHeader(teamB, teamBName, logoB)}
+        ${createTeamHeader(teamB, teamBName)}
 
       </div>
 
       <div class="category-leaders-list">
   `;
 
-  // Čuvanje igrača koji treba da se smenjuju
   const rotationGroups = [];
 
   categories.forEach((category, index) => {
@@ -2279,10 +2486,9 @@ function renderCategoryLeaders(teams) {
     const valueA = playerA ? playerA.value : 0;
     const valueB = playerB ? playerB.value : 0;
 
-    const winnerA = valueA >= valueB;
-    const winnerB = valueB >= valueA;
+    const winnerA = valueA >= valueB && valueA > 0;
+    const winnerB = valueB >= valueA && valueB > 0;
 
-    // Rotacija izjednačenih igrača leve ekipe
     if (playersA.length > 1) {
       rotationGroups.push({
         key: `leader-${index}-left`,
@@ -2290,7 +2496,6 @@ function renderCategoryLeaders(teams) {
       });
     }
 
-    // Rotacija izjednačenih igrača desne ekipe
     if (playersB.length > 1) {
       rotationGroups.push({
         key: `leader-${index}-right`,
@@ -2346,7 +2551,10 @@ function renderCategoryLeaders(teams) {
 
   container.innerHTML = html;
 
-  // Rotacija izjednačenih igrača na svake 3 sekunde
+  // ==============================
+  // ROTACIJA IZJEDNAČENIH IGRAČA
+  // ==============================
+
   rotationGroups.forEach((group) => {
     const side = container.querySelector(`[data-rotation-key="${group.key}"]`);
 
@@ -2364,64 +2572,101 @@ function renderCategoryLeaders(teams) {
   });
 }
 
+// ==============================
+// NAVIGACIJA IZMEĐU TABOVA
+// ==============================
+
 const btnT = document.getElementById("btnTotals");
 const btnP = document.getElementById("btnPlayers");
 const btnTimeline = document.getElementById("btnTimeline");
 const btnCharts = document.getElementById("btnCharts");
 
-btnT.onclick = () => {
-  btnT.classList.add("active");
-  btnP.classList.remove("active");
-  btnTimeline.classList.remove("active");
-  btnCharts.classList.remove("active");
+function setTab(tab) {
+  const buttons = [btnT, btnP, btnTimeline, btnCharts];
 
-  document.getElementById("categoryLeaders").style.display = "block";
-  document.getElementById("teamTotals").style.display = "block";
-  document.getElementById("statsContainer").style.display = "none";
-  document.getElementById("timelineContainer").style.display = "none";
-  document.getElementById("chartsContainer").style.display = "none";
-};
-
-btnP.onclick = () => {
-  btnP.classList.add("active");
-  btnT.classList.remove("active");
-  btnTimeline.classList.remove("active");
-  btnCharts.classList.remove("active");
-
-  document.getElementById("categoryLeaders").style.display = "none";
-  document.getElementById("teamTotals").style.display = "none";
-  document.getElementById("statsContainer").style.display = "block";
-  document.getElementById("timelineContainer").style.display = "none";
-  document.getElementById("chartsContainer").style.display = "none";
-};
-
-btnTimeline.onclick = () => {
-  btnTimeline.classList.add("active");
-  btnP.classList.remove("active");
-  btnT.classList.remove("active");
-  btnCharts.classList.remove("active");
-
-  document.getElementById("categoryLeaders").style.display = "none";
-  document.getElementById("teamTotals").style.display = "none";
-  document.getElementById("statsContainer").style.display = "none";
-  document.getElementById("timelineContainer").style.display = "block";
-  document.getElementById("chartsContainer").style.display = "none";
-};
-
-btnCharts.onclick = () => {
-  btnCharts.classList.add("active");
-  btnP.classList.remove("active");
-  btnT.classList.remove("active");
-  btnTimeline.classList.remove("active");
-
-  document.getElementById("categoryLeaders").style.display = "none";
-  document.getElementById("teamTotals").style.display = "none";
-  document.getElementById("statsContainer").style.display = "none";
-  document.getElementById("timelineContainer").style.display = "none";
-  document.getElementById("chartsContainer").style.display = "flex";
-
-  requestAnimationFrame(() => {
-    scoreChart?.resize();
-    leadChart?.resize();
+  buttons.forEach((button) => {
+    button?.classList.remove("active");
   });
-};
+
+  const categoryLeaders = document.getElementById("categoryLeaders");
+
+  const teamTotals = document.getElementById("teamTotals");
+
+  const statsContainer = document.getElementById("statsContainer");
+
+  const timelineContainer = document.getElementById("timelineContainer");
+
+  const chartsContainer = document.getElementById("chartsContainer");
+
+  if (categoryLeaders) categoryLeaders.style.display = "none";
+  if (teamTotals) teamTotals.style.display = "none";
+  if (statsContainer) statsContainer.style.display = "none";
+  if (timelineContainer) timelineContainer.style.display = "none";
+  if (chartsContainer) chartsContainer.style.display = "none";
+
+  if (tab === "totals") {
+    btnT?.classList.add("active");
+
+    if (categoryLeaders) {
+      categoryLeaders.style.display = "block";
+    }
+
+    if (teamTotals) {
+      teamTotals.style.display = "block";
+    }
+  }
+
+  if (tab === "players") {
+    btnP?.classList.add("active");
+
+    if (statsContainer) {
+      statsContainer.style.display = "block";
+    }
+  }
+
+  if (tab === "timeline") {
+    btnTimeline?.classList.add("active");
+
+    if (timelineContainer) {
+      timelineContainer.style.display = "block";
+    }
+  }
+
+  if (tab === "charts") {
+    btnCharts?.classList.add("active");
+
+    if (chartsContainer) {
+      chartsContainer.style.display = "flex";
+    }
+
+    requestAnimationFrame(() => {
+      scoreChart?.resize();
+      leadChart?.resize();
+    });
+  }
+}
+
+if (btnT) {
+  btnT.onclick = () => setTab("totals");
+}
+
+if (btnP) {
+  btnP.onclick = () => setTab("players");
+}
+
+if (btnTimeline) {
+  btnTimeline.onclick = () => setTab("timeline");
+}
+
+if (btnCharts) {
+  btnCharts.onclick = () => setTab("charts");
+}
+
+// ==============================
+// RESIZE
+// ==============================
+
+window.addEventListener("resize", () => {
+  scoreChart?.resize();
+  leadChart?.resize();
+});
