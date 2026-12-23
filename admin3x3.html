@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>🏀 Admin Panel 3x3</title>
+
+    <link rel="stylesheet" href="css/admin.css" />
+    <script type="module" src="js/admin3x3.js"></script>
+  </head>
+
+  <body>
+    <main class="adminContainer">
+      <!-- LEVA STRANA - TEAM A -->
+      <aside class="teamSidebar" id="teamA_box">
+        <div class="teamHeader">
+          <h2 id="teamA_name"></h2>
+        </div>
+
+        <div class="teamPlayers" id="teamA_players">
+          <!-- Igrači se učitavaju iz Firebase -->
+        </div>
+      </aside>
+
+      <!-- CENTRALNI PANEL - STATISTIKA -->
+      <section class="centerPanel" id="centerPanel">
+        <div id="selectedPlayer">
+          <div class="emptySelection">
+            <div class="emptyIcon">🏀</div>
+            <h2>Izaberi igrača</h2>
+            <p>
+              Klikni na igrača iz jednog od dva tima da bi uneo njegovu
+              statistiku.
+            </p>
+          </div>
+        </div>
+
+        <div class="playerActions" id="playerActions" style="display: none">
+          <!-- Ovde će JavaScript prikazivati dugmiće -->
+        </div>
+
+        <button id="undoBtn">↩️ Undo Last Play</button>
+      </section>
+
+      <!-- DESNA STRANA - TEAM B -->
+      <aside class="teamSidebar" id="teamB_box">
+        <div class="teamHeader">
+          <h2 id="teamB_name"></h2>
+        </div>
+
+        <div class="teamPlayers" id="teamB_players">
+          <!-- Igrači se učitavaju iz Firebase -->
+        </div>
+      </aside>
+    </main>
+
+    <footer class="gameControls">
+      <button id="finishBtn">🔒 Finish Game</button>
+    </footer>
+  </body>
+</html>
